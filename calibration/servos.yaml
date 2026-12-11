@@ -1,0 +1,27 @@
+robot: SnoopDog
+
+mapping_verified: false
+directions_verified: false
+offsets_read_from_hardware: true
+
+position_resolution: 1024
+angular_range_deg: 300
+
+joint_ids:
+  [53, 52, 51, 41, 42, 43, 23, 22, 21, 31, 32, 33]
+
+directions:
+  [1, -1, -1, 1, 1, -1, -1, 1, 1, -1, -1, 1]
+
+zero_ticks:
+  [307, 660, 721, 346, 381, 632, 677, 335, 321, 701, 728, 333]
+
+measured_pose_ticks:
+  [472, 499, 709, 359, 464, 447, 509, 483, 333, 693, 643, 510]
+
+diagnostic:
+  valid_reads: 120
+  total_reads: 120
+  battery_voltage_v: 6.75001
+  median_roundtrip_ms: 20.7615
+  max_roundtrip_ms: 21.029

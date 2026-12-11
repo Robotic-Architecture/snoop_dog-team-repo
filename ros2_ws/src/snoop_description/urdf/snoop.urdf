@@ -1,0 +1,309 @@
+<robot name="snoop_provisional">
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size=".13 .07 .036" />
+      </geometry>
+    </visual>
+  </link>
+  <link name="leg0_hip">
+    <visual>
+      <geometry>
+        <sphere radius=".009" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="motor_2" type="continuous">
+    <parent link="base_link" />
+    <child link="leg0_hip" />
+    <origin xyz="0.055 0.035 0" rpy="-6.75015598972e-14 0 0" />
+    <axis xyz="1 0 0" />
+  </joint>
+  <link name="leg0_fore">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.04" />
+      </geometry>
+      <origin xyz="0 0 -0.02" rpy="0 0 0" />
+    </visual>
+  </link>
+  <joint name="motor_0" type="continuous">
+    <parent link="leg0_hip" />
+    <child link="leg0_fore" />
+    <origin xyz=".0061 0.01915 0" rpy="0 -3.7059244562e-13 0" />
+    <axis xyz="0 -1 0" />
+  </joint>
+  <link name="leg0_rod">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.04" />
+      </geometry>
+      <origin xyz="0 0 -0.02" rpy="0 0 0" />
+    </visual>
+  </link>
+  <joint name="passive_0_rod" type="continuous">
+    <parent link="leg0_fore" />
+    <child link="leg0_rod" />
+    <origin xyz="0 0 -.04" rpy="0 1.68092913268 0" />
+    <axis xyz="0 -1 0" />
+  </joint>
+  <link name="leg0_back">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.04" />
+      </geometry>
+      <origin xyz="0 0 -0.02" rpy="0 0 0" />
+    </visual>
+  </link>
+  <joint name="motor_1" type="continuous">
+    <parent link="leg0_hip" />
+    <child link="leg0_back" />
+    <origin xyz="-.0061 0.01915 0" rpy="0 -3.17745829648e-13 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="leg0_shank">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.0715903" />
+      </geometry>
+      <origin xyz="0 0 -0.03579515" rpy="0 0 0" />
+    </visual>
+    <visual>
+      <origin xyz="-.0308076 0 -.0715903" rpy="0 0 0" />
+      <geometry>
+        <sphere radius=".006" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="passive_0_shank" type="continuous">
+    <parent link="leg0_back" />
+    <child link="leg0_shank" />
+    <origin xyz="0 0 -.04" rpy="0 -1.63904607515 0" />
+    <axis xyz="0 -1 0" />
+  </joint>
+  <link name="leg1_hip">
+    <visual>
+      <geometry>
+        <sphere radius=".009" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="motor_3" type="continuous">
+    <parent link="base_link" />
+    <child link="leg1_hip" />
+    <origin xyz="-0.055 0.035 0" rpy="-6.75015598972e-14 0 0" />
+    <axis xyz="1 0 0" />
+  </joint>
+  <link name="leg1_fore">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.04" />
+      </geometry>
+      <origin xyz="0 0 -0.02" rpy="0 0 0" />
+    </visual>
+  </link>
+  <joint name="motor_4" type="continuous">
+    <parent link="leg1_hip" />
+    <child link="leg1_fore" />
+    <origin xyz=".0061 0.01915 0" rpy="0 5.3967941227e-13 0" />
+    <axis xyz="0 -1 0" />
+  </joint>
+  <link name="leg1_rod">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.04" />
+      </geometry>
+      <origin xyz="0 0 -0.02" rpy="0 0 0" />
+    </visual>
+  </link>
+  <joint name="passive_1_rod" type="continuous">
+    <parent link="leg1_fore" />
+    <child link="leg1_rod" />
+    <origin xyz="0 0 -.04" rpy="0 1.59775374111 0" />
+    <axis xyz="0 -1 0" />
+  </joint>
+  <link name="leg1_back">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.04" />
+      </geometry>
+      <origin xyz="0 0 -0.02" rpy="0 0 0" />
+    </visual>
+  </link>
+  <joint name="motor_5" type="continuous">
+    <parent link="leg1_hip" />
+    <child link="leg1_back" />
+    <origin xyz="-.0061 0.01915 0" rpy="0 -5.65103519534e-13 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="leg1_shank">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.0715903" />
+      </geometry>
+      <origin xyz="0 0 -0.03579515" rpy="0 0 0" />
+    </visual>
+    <visual>
+      <origin xyz="-.0308076 0 -.0715903" rpy="0 0 0" />
+      <geometry>
+        <sphere radius=".006" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="passive_1_shank" type="continuous">
+    <parent link="leg1_back" />
+    <child link="leg1_shank" />
+    <origin xyz="0 0 -.04" rpy="0 -1.69709044535 0" />
+    <axis xyz="0 -1 0" />
+  </joint>
+  <link name="leg2_hip">
+    <visual>
+      <geometry>
+        <sphere radius=".009" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="motor_8" type="continuous">
+    <parent link="base_link" />
+    <child link="leg2_hip" />
+    <origin xyz="0.055 -0.035 0" rpy="6.75015598972e-14 0 0" />
+    <axis xyz="-1 0 0" />
+  </joint>
+  <link name="leg2_fore">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.04" />
+      </geometry>
+      <origin xyz="0 0 -0.02" rpy="0 0 0" />
+    </visual>
+  </link>
+  <joint name="motor_6" type="continuous">
+    <parent link="leg2_hip" />
+    <child link="leg2_fore" />
+    <origin xyz=".0061 -0.01915 0" rpy="0 -3.7059244562e-13 0" />
+    <axis xyz="0 -1 0" />
+  </joint>
+  <link name="leg2_rod">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.04" />
+      </geometry>
+      <origin xyz="0 0 -0.02" rpy="0 0 0" />
+    </visual>
+  </link>
+  <joint name="passive_2_rod" type="continuous">
+    <parent link="leg2_fore" />
+    <child link="leg2_rod" />
+    <origin xyz="0 0 -.04" rpy="0 1.68092913268 0" />
+    <axis xyz="0 -1 0" />
+  </joint>
+  <link name="leg2_back">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.04" />
+      </geometry>
+      <origin xyz="0 0 -0.02" rpy="0 0 0" />
+    </visual>
+  </link>
+  <joint name="motor_7" type="continuous">
+    <parent link="leg2_hip" />
+    <child link="leg2_back" />
+    <origin xyz="-.0061 -0.01915 0" rpy="0 -3.17745829648e-13 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="leg2_shank">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.0715903" />
+      </geometry>
+      <origin xyz="0 0 -0.03579515" rpy="0 0 0" />
+    </visual>
+    <visual>
+      <origin xyz="-.0308076 0 -.0715903" rpy="0 0 0" />
+      <geometry>
+        <sphere radius=".006" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="passive_2_shank" type="continuous">
+    <parent link="leg2_back" />
+    <child link="leg2_shank" />
+    <origin xyz="0 0 -.04" rpy="0 -1.63904607515 0" />
+    <axis xyz="0 -1 0" />
+  </joint>
+  <link name="leg3_hip">
+    <visual>
+      <geometry>
+        <sphere radius=".009" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="motor_9" type="continuous">
+    <parent link="base_link" />
+    <child link="leg3_hip" />
+    <origin xyz="-0.055 -0.035 0" rpy="6.75015598972e-14 0 0" />
+    <axis xyz="-1 0 0" />
+  </joint>
+  <link name="leg3_fore">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.04" />
+      </geometry>
+      <origin xyz="0 0 -0.02" rpy="0 0 0" />
+    </visual>
+  </link>
+  <joint name="motor_10" type="continuous">
+    <parent link="leg3_hip" />
+    <child link="leg3_fore" />
+    <origin xyz=".0061 -0.01915 0" rpy="0 5.3967941227e-13 0" />
+    <axis xyz="0 -1 0" />
+  </joint>
+  <link name="leg3_rod">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.04" />
+      </geometry>
+      <origin xyz="0 0 -0.02" rpy="0 0 0" />
+    </visual>
+  </link>
+  <joint name="passive_3_rod" type="continuous">
+    <parent link="leg3_fore" />
+    <child link="leg3_rod" />
+    <origin xyz="0 0 -.04" rpy="0 1.59775374111 0" />
+    <axis xyz="0 -1 0" />
+  </joint>
+  <link name="leg3_back">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.04" />
+      </geometry>
+      <origin xyz="0 0 -0.02" rpy="0 0 0" />
+    </visual>
+  </link>
+  <joint name="motor_11" type="continuous">
+    <parent link="leg3_hip" />
+    <child link="leg3_back" />
+    <origin xyz="-.0061 -0.01915 0" rpy="0 -5.65103519534e-13 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="leg3_shank">
+    <visual>
+      <geometry>
+        <cylinder radius=".003" length="0.0715903" />
+      </geometry>
+      <origin xyz="0 0 -0.03579515" rpy="0 0 0" />
+    </visual>
+    <visual>
+      <origin xyz="-.0308076 0 -.0715903" rpy="0 0 0" />
+      <geometry>
+        <sphere radius=".006" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="passive_3_shank" type="continuous">
+    <parent link="leg3_back" />
+    <child link="leg3_shank" />
+    <origin xyz="0 0 -.04" rpy="0 -1.69709044535 0" />
+    <axis xyz="0 -1 0" />
+  </joint>
+</robot>

@@ -1,0 +1,136 @@
+<mujoco model="snoop_provisional_closed_chain">
+  <compiler angle="radian" autolimits="true" />
+  <option timestep=".002" gravity="0 0 -9.81" integrator="implicitfast" />
+  <default>
+    <joint damping=".01" armature=".0001" />
+    <geom friction=".8 .01 .001" condim="3" contype="2" conaffinity="1" />
+  </default>
+  <worldbody>
+    <geom name="ground" type="plane" size="2 2 .1" rgba=".35 .35 .35 1" contype="1" conaffinity="2" />
+    <body name="base" pos="0 0 .104">
+      <freejoint name="root" />
+      <geom name="body" type="box" size=".065 .035 .018" mass=".37" rgba=".2 .3 .4 1" />
+      <site name="imu" size=".002" />
+      <body name="leg0_hip" pos="0.055 0.035 0" quat="0.999529417501 0.0306748031766 0 0">
+        <joint name="motor_2" type="hinge" axis="1 0 0" range="-.5 .5" />
+        <geom type="sphere" size=".009" mass=".015" />
+        <body name="leg0_fore" pos=".0061 0.01915 0" quat="0.917494496447 0 -0.397748474527 0">
+          <joint name="motor_0" type="hinge" axis="0 -1 0" range="-.8 .8" />
+          <geom type="capsule" fromto="0 0 0 0 0 -.04" size=".003" mass=".006" />
+          <body name="leg0_rod" pos="0 0 -.04" quat="0.667116817697 0 0.744953120368 0">
+            <joint name="passive_0_rod" type="hinge" axis="0 -1 0" />
+            <geom type="capsule" fromto="0 0 0 0 0 -.04" size=".0025" mass=".004" />
+            <site name="rod_knee_0" pos="0 0 -.04" size=".001" />
+          </body>
+        </body>
+        <body name="leg0_back" pos="-.0061 0.01915 0" quat="0.953306040354 0 0.302005949319 0">
+          <joint name="motor_1" type="hinge" axis="0 1 0" range="-.8 .8" />
+          <geom type="capsule" fromto="0 0 0 0 0 -.04" size=".003" mass=".006" />
+          <body name="leg0_shank" pos="0 0 -.04" quat="0.682569858763 0 -0.730820352691 0">
+            <joint name="passive_0_shank" type="hinge" axis="0 -1 0" />
+            <geom type="capsule" fromto="0 0 0 0 0 -.0715903" size=".003" mass=".008" />
+            <geom type="capsule" fromto="0 0 -.0715903 -.0308076 0 -.0715903" size=".003" mass=".004" />
+            <site name="shank_knee_0" pos="0 0 -.0398153" size=".001" />
+            <geom name="foot_0" type="sphere" pos="-.0308076 0 -.0715903" size=".006" mass=".003" rgba=".1 .1 .1 1" />
+          </body>
+        </body>
+      </body>
+      <body name="leg1_hip" pos="-0.055 0.035 0" quat="0.999529417501 0.0306748031766 0 0">
+        <joint name="motor_3" type="hinge" axis="1 0 0" range="-.5 .5" />
+        <geom type="sphere" size=".009" mass=".015" />
+        <body name="leg1_fore" pos=".0061 0.01915 0" quat="0.975925684523 0 -0.218103320212 0">
+          <joint name="motor_4" type="hinge" axis="0 -1 0" range="-.8 .8" />
+          <geom type="capsule" fromto="0 0 0 0 0 -.04" size=".003" mass=".006" />
+          <body name="leg1_rod" pos="0 0 -.04" quat="0.697511953505 0 0.716573146802 0">
+            <joint name="passive_1_rod" type="hinge" axis="0 -1 0" />
+            <geom type="capsule" fromto="0 0 0 0 0 -.04" size=".0025" mass=".004" />
+            <site name="rod_knee_1" pos="0 0 -.04" size=".001" />
+          </body>
+        </body>
+        <body name="leg1_back" pos="-.0061 0.01915 0" quat="0.880713194147 0 0.473649944216 0">
+          <joint name="motor_5" type="hinge" axis="0 1 0" range="-.8 .8" />
+          <geom type="capsule" fromto="0 0 0 0 0 -.04" size=".003" mass=".006" />
+          <body name="leg1_shank" pos="0 0 -.04" quat="0.661075392812 0 -0.750319481966 0">
+            <joint name="passive_1_shank" type="hinge" axis="0 -1 0" />
+            <geom type="capsule" fromto="0 0 0 0 0 -.0715903" size=".003" mass=".008" />
+            <geom type="capsule" fromto="0 0 -.0715903 -.0308076 0 -.0715903" size=".003" mass=".004" />
+            <site name="shank_knee_1" pos="0 0 -.0398153" size=".001" />
+            <geom name="foot_1" type="sphere" pos="-.0308076 0 -.0715903" size=".006" mass=".003" rgba=".1 .1 .1 1" />
+          </body>
+        </body>
+      </body>
+      <body name="leg2_hip" pos="0.055 -0.035 0" quat="0.999529417501 -0.0306748031766 0 0">
+        <joint name="motor_8" type="hinge" axis="-1 0 0" range="-.5 .5" />
+        <geom type="sphere" size=".009" mass=".015" />
+        <body name="leg2_fore" pos=".0061 -0.01915 0" quat="0.917494496447 0 -0.397748474527 0">
+          <joint name="motor_6" type="hinge" axis="0 -1 0" range="-.8 .8" />
+          <geom type="capsule" fromto="0 0 0 0 0 -.04" size=".003" mass=".006" />
+          <body name="leg2_rod" pos="0 0 -.04" quat="0.667116817697 0 0.744953120368 0">
+            <joint name="passive_2_rod" type="hinge" axis="0 -1 0" />
+            <geom type="capsule" fromto="0 0 0 0 0 -.04" size=".0025" mass=".004" />
+            <site name="rod_knee_2" pos="0 0 -.04" size=".001" />
+          </body>
+        </body>
+        <body name="leg2_back" pos="-.0061 -0.01915 0" quat="0.953306040354 0 0.302005949319 0">
+          <joint name="motor_7" type="hinge" axis="0 1 0" range="-.8 .8" />
+          <geom type="capsule" fromto="0 0 0 0 0 -.04" size=".003" mass=".006" />
+          <body name="leg2_shank" pos="0 0 -.04" quat="0.682569858763 0 -0.730820352691 0">
+            <joint name="passive_2_shank" type="hinge" axis="0 -1 0" />
+            <geom type="capsule" fromto="0 0 0 0 0 -.0715903" size=".003" mass=".008" />
+            <geom type="capsule" fromto="0 0 -.0715903 -.0308076 0 -.0715903" size=".003" mass=".004" />
+            <site name="shank_knee_2" pos="0 0 -.0398153" size=".001" />
+            <geom name="foot_2" type="sphere" pos="-.0308076 0 -.0715903" size=".006" mass=".003" rgba=".1 .1 .1 1" />
+          </body>
+        </body>
+      </body>
+      <body name="leg3_hip" pos="-0.055 -0.035 0" quat="0.999529417501 -0.0306748031766 0 0">
+        <joint name="motor_9" type="hinge" axis="-1 0 0" range="-.5 .5" />
+        <geom type="sphere" size=".009" mass=".015" />
+        <body name="leg3_fore" pos=".0061 -0.01915 0" quat="0.975925684523 0 -0.218103320212 0">
+          <joint name="motor_10" type="hinge" axis="0 -1 0" range="-.8 .8" />
+          <geom type="capsule" fromto="0 0 0 0 0 -.04" size=".003" mass=".006" />
+          <body name="leg3_rod" pos="0 0 -.04" quat="0.697511953505 0 0.716573146802 0">
+            <joint name="passive_3_rod" type="hinge" axis="0 -1 0" />
+            <geom type="capsule" fromto="0 0 0 0 0 -.04" size=".0025" mass=".004" />
+            <site name="rod_knee_3" pos="0 0 -.04" size=".001" />
+          </body>
+        </body>
+        <body name="leg3_back" pos="-.0061 -0.01915 0" quat="0.880713194147 0 0.473649944216 0">
+          <joint name="motor_11" type="hinge" axis="0 1 0" range="-.8 .8" />
+          <geom type="capsule" fromto="0 0 0 0 0 -.04" size=".003" mass=".006" />
+          <body name="leg3_shank" pos="0 0 -.04" quat="0.661075392812 0 -0.750319481966 0">
+            <joint name="passive_3_shank" type="hinge" axis="0 -1 0" />
+            <geom type="capsule" fromto="0 0 0 0 0 -.0715903" size=".003" mass=".008" />
+            <geom type="capsule" fromto="0 0 -.0715903 -.0308076 0 -.0715903" size=".003" mass=".004" />
+            <site name="shank_knee_3" pos="0 0 -.0398153" size=".001" />
+            <geom name="foot_3" type="sphere" pos="-.0308076 0 -.0715903" size=".006" mass=".003" rgba=".1 .1 .1 1" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <connect name="loop_0" site1="rod_knee_0" site2="shank_knee_0" solref=".004 1" />
+    <connect name="loop_1" site1="rod_knee_1" site2="shank_knee_1" solref=".004 1" />
+    <connect name="loop_2" site1="rod_knee_2" site2="shank_knee_2" solref=".004 1" />
+    <connect name="loop_3" site1="rod_knee_3" site2="shank_knee_3" solref=".004 1" />
+  </equality>
+  <actuator>
+    <position name="actuator_0" joint="motor_0" kp="10.0" kv="0.03" ctrllimited="true" ctrlrange="-.6 .6" forcelimited="true" forcerange="-0.5099458 0.5099458" />
+    <position name="actuator_1" joint="motor_1" kp="10.0" kv="0.03" ctrllimited="true" ctrlrange="-.6 .6" forcelimited="true" forcerange="-0.5099458 0.5099458" />
+    <position name="actuator_2" joint="motor_2" kp="10.0" kv="0.03" ctrllimited="true" ctrlrange="-.35 .35" forcelimited="true" forcerange="-0.5099458 0.5099458" />
+    <position name="actuator_3" joint="motor_3" kp="10.0" kv="0.03" ctrllimited="true" ctrlrange="-.35 .35" forcelimited="true" forcerange="-0.5099458 0.5099458" />
+    <position name="actuator_4" joint="motor_4" kp="10.0" kv="0.03" ctrllimited="true" ctrlrange="-.6 .6" forcelimited="true" forcerange="-0.5099458 0.5099458" />
+    <position name="actuator_5" joint="motor_5" kp="10.0" kv="0.03" ctrllimited="true" ctrlrange="-.6 .6" forcelimited="true" forcerange="-0.5099458 0.5099458" />
+    <position name="actuator_6" joint="motor_6" kp="10.0" kv="0.03" ctrllimited="true" ctrlrange="-.6 .6" forcelimited="true" forcerange="-0.5099458 0.5099458" />
+    <position name="actuator_7" joint="motor_7" kp="10.0" kv="0.03" ctrllimited="true" ctrlrange="-.6 .6" forcelimited="true" forcerange="-0.5099458 0.5099458" />
+    <position name="actuator_8" joint="motor_8" kp="10.0" kv="0.03" ctrllimited="true" ctrlrange="-.35 .35" forcelimited="true" forcerange="-0.5099458 0.5099458" />
+    <position name="actuator_9" joint="motor_9" kp="10.0" kv="0.03" ctrllimited="true" ctrlrange="-.35 .35" forcelimited="true" forcerange="-0.5099458 0.5099458" />
+    <position name="actuator_10" joint="motor_10" kp="10.0" kv="0.03" ctrllimited="true" ctrlrange="-.6 .6" forcelimited="true" forcerange="-0.5099458 0.5099458" />
+    <position name="actuator_11" joint="motor_11" kp="10.0" kv="0.03" ctrllimited="true" ctrlrange="-.6 .6" forcelimited="true" forcerange="-0.5099458 0.5099458" />
+  </actuator>
+  <sensor>
+    <gyro name="gyro" site="imu" />
+    <accelerometer name="accelerometer" site="imu" />
+  </sensor>
+</mujoco>

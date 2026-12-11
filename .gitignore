@@ -1,0 +1,62 @@
+
+# Environnements Python
+.venv/
+venv/
+robotics/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Compilation
+.pio/
+build/
+dist/
+*.egg-info/
+
+# Dépôts externes et données locales
+/references/
+/backups/
+
+# Documentation et rapports temporaires
+/docs/
+
+# Logs
+/log/
+/logs/
+/runs/
+*.log
+
+# Secrets et sauvegardes
+.env
+.env.*
+*.pem
+*.key
+*.bin
+
+# Checkpoints RL
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.npz
+*.pkl
+*.pickle
+
+# ROS 2
+/ros2_ws/build/
+/ros2_ws/install/
+/ros2_ws/log/
+
+# Configuration éditeur
+.vscode/
+
+# Kit et traces d'agents (Codex, GPT, etc.)
+/SnoopDog_Codex_Kit/
+*[Cc]odex*
+*[Gg][Pp][Tt]*
+AGENTS.md
+CLAUDE.md
+.cursorrules
+.windsurfrules

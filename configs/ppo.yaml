@@ -1,0 +1,15 @@
+# Provisional simulation-only PPO; not a validated Snoop sim-to-real setup.
+task: stand
+walk_reward: tracking_v2
+n_envs: 4
+n_steps: 256
+batch_size: 256
+learning_rate: 0.0003
+gamma: 0.99
+gae_lambda: 0.95
+clip_range: 0.2
+seed: 42
+total_timesteps: 5000000
+policy_layers: [256, 128, 64]
+# Enable only after the provisional model has been calibrated and evaluated.
+randomize: false

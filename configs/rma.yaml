@@ -1,0 +1,8 @@
+# Experimental two-stage trainer; physical extrinsics remain unmeasured.
+observation_dim: 45
+action_dim: 12
+history_length: 10
+latent_dim: 16
+control_period_s: 0.05
+privileged_features: [mass_scale, friction_scale, strength_scale, gain_scale]
+status: experimental_two_stage_not_validated

@@ -1,0 +1,20 @@
+robot: SnoopDog
+sensor: ICM20948
+
+body_frame:
+  x: forward
+  y: left
+  z: up
+
+sensor_to_body:
+  - [0, -1, 0]
+  - [1,  0, 0]
+  - [0,  0, 1]
+
+gyro_bias_sensor_rad_s:
+  - -0.00015246624
+  - -0.00014687304
+  - -0.00003701802
+
+axis_mapping_verified: true
+precision_calibration_verified: false

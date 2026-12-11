@@ -1,0 +1,75 @@
+robot:
+  name: SnoopDog
+  manufacturer: Waveshare
+  model: WAVEGO Pro PI5 KIT
+  sku: 32193
+  actuated_dof: 12
+
+compute:
+  host: Raspberry Pi 5
+  ram_gb: 4
+  microcontroller: ESP32
+
+communication:
+  uart_device: /dev/ttyAMA0
+  host_baudrate: 115200
+  servo_baudrate: 1000000
+
+physical:
+  # 0.554 kg is a classic WAVEGO simulation reference, not a Pro measurement.
+  published_mass_kg: null
+  reference_classic_model_mass_kg: 0.554
+  measured_mass_kg: null
+  center_of_mass_m: null
+  inertia_kg_m2: null
+  gravity_m_s2: 9.81
+
+actuators:
+  model: SC09
+  count: 12
+  # Servo mass has not been measured. The product page's 21 g may be shipping weight.
+  individual_mass_kg: null
+  rated_torque_nm: 0.06864655
+  # WAVEGO Pro wiki figure selected by the user (5.2 kgf.cm in N.m).
+  stall_torque_nm: 0.5099458
+  # The separate SC09 product page specifies 2.3 kgf.cm; the discrepancy
+  # remains unresolved and neither figure is measured on this robot.
+  sc09_page_stall_torque_nm: 0.22555295
+  wavego_pro_page_locked_rotor_kgf_cm: 5.2
+  sc09_spec_source: https://www.waveshare.com/product/modules/sc09-servo.htm
+  robot_spec_source: https://www.waveshare.com/wiki/WAVEGO_Pro
+  no_load_speed_rad_s: 10.4719755
+  voltage_min_v: 4.0
+  nominal_voltage_v: 6.0
+  stall_current_a: 1.0
+  position_resolution: 1024
+  angular_range_deg: 300
+  identified_kp: null
+  identified_kd: null
+  identified_latency_s: null
+
+kinematics:
+  linkage_w_m: 0.01915
+  linkage_s_m: 0.0122
+  linkage_a_m: 0.040
+  linkage_b_m: 0.040
+  linkage_c_m: 0.0398153
+  linkage_d_m: 0.031775
+  linkage_e_m: 0.0308076
+
+stock_controller:
+  nominal_height_m: 0.095
+  min_height_m: 0.075
+  max_height_m: 0.110
+  servo_ids: [53, 52, 51, 41, 42, 43, 23, 22, 21, 31, 32, 33]
+  servo_directions: [1, -1, -1, 1, 1, -1, -1, 1, 1, -1, -1, 1]
+
+sensors:
+  imu: ICM20948
+  power_monitor: INA219
+
+battery:
+  cell_type: "18650"
+  cell_count: 2
+  cell_model: null
+  capacity_mah: null

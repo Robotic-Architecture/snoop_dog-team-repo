@@ -1,0 +1,3199 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="snoop_arena">
+    <gui fullscreen="0">
+      <plugin filename="MinimalScene" name="3D View">
+        <gz-gui>
+          <title>Arena</title>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="string" key="state">docked</property>
+        </gz-gui>
+        <engine>ogre2</engine>
+        <scene>scene</scene>
+        <ambient_light>.5 .5 .5</ambient_light>
+        <background_color>.8 .85 .9</background_color>
+        <camera_pose>0 -.85 1.3 0 .955 1.57079632679</camera_pose>
+        <camera_clip>
+          <near>.01</near>
+          <far>100</far>
+        </camera_clip>
+      </plugin>
+      <plugin filename="GzSceneManager" name="Scene Manager">
+        <gz-gui>
+          <property type="string" key="state">floating</property>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="double" key="width">5</property>
+          <property type="double" key="height">5</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="InteractiveViewControl" name="View control">
+        <gz-gui>
+          <property type="string" key="state">floating</property>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="double" key="width">5</property>
+          <property type="double" key="height">5</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="WorldControl" name="World control">
+        <gz-gui>
+          <property type="string" key="state">floating</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="ImageDisplay" name="Caméra frontale">
+        <topic>/snoop/camera/image</topic>
+      </plugin>
+    </gui>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <scene>
+      <ambient>.65 .65 .65 1</ambient>
+      <background>.75 .8 .85 1</background>
+    </scene>
+    <light name="sun" type="directional">
+      <pose>0 0 2 0 0 0</pose>
+      <diffuse>.9 .9 .9 1</diffuse>
+      <direction>-.3 .2 -1</direction>
+    </light>
+    <model name="arena">
+      <static>true</static>
+      <link name="structure">
+        <visual name="floor">
+          <pose>0 0 -0.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.1 1.53 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.65 .65 .65 1</ambient>
+            <diffuse>.65 .65 .65 1</diffuse>
+          </material>
+        </visual>
+        <collision name="floor_collision">
+          <pose>0 0 -0.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.1 1.53 0.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="east">
+          <pose>1.04 0 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 1.53 0.3</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.82 .85 .88 1</ambient>
+            <diffuse>.82 .85 .88 1</diffuse>
+          </material>
+        </visual>
+        <collision name="east_collision">
+          <pose>1.04 0 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 1.53 0.3</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="west">
+          <pose>-1.04 0 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 1.53 0.3</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.82 .85 .88 1</ambient>
+            <diffuse>.82 .85 .88 1</diffuse>
+          </material>
+        </visual>
+        <collision name="west_collision">
+          <pose>-1.04 0 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 1.53 0.3</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="north">
+          <pose>0 0.755 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.06 0.02 0.3</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.82 .85 .88 1</ambient>
+            <diffuse>.82 .85 .88 1</diffuse>
+          </material>
+        </visual>
+        <collision name="north_collision">
+          <pose>0 0.755 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.06 0.02 0.3</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="south">
+          <pose>0 -0.755 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.06 0.02 0.3</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.82 .85 .88 1</ambient>
+            <diffuse>.82 .85 .88 1</diffuse>
+          </material>
+        </visual>
+        <collision name="south_collision">
+          <pose>0 -0.755 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.06 0.02 0.3</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="aruco_0_white">
+          <pose>1.029 0 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.096 0.096</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_0_0">
+          <pose>1.028 0.0333333333 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_0_1">
+          <pose>1.028 0.02 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_0_2">
+          <pose>1.028 0.00666666667 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_0_3">
+          <pose>1.028 -0.00666666667 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_0_4">
+          <pose>1.028 -0.02 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_0_5">
+          <pose>1.028 -0.0333333333 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_1_0">
+          <pose>1.028 0.0333333333 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_1_2">
+          <pose>1.028 0.00666666667 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_1_5">
+          <pose>1.028 -0.0333333333 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_2_0">
+          <pose>1.028 0.0333333333 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_2_1">
+          <pose>1.028 0.02 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_2_3">
+          <pose>1.028 -0.00666666667 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_2_5">
+          <pose>1.028 -0.0333333333 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_3_0">
+          <pose>1.028 0.0333333333 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_3_1">
+          <pose>1.028 0.02 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_3_2">
+          <pose>1.028 0.00666666667 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_3_5">
+          <pose>1.028 -0.0333333333 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_4_0">
+          <pose>1.028 0.0333333333 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_4_1">
+          <pose>1.028 0.02 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_4_2">
+          <pose>1.028 0.00666666667 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_4_4">
+          <pose>1.028 -0.02 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_4_5">
+          <pose>1.028 -0.0333333333 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_5_0">
+          <pose>1.028 0.0333333333 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_5_1">
+          <pose>1.028 0.02 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_5_2">
+          <pose>1.028 0.00666666667 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_5_3">
+          <pose>1.028 -0.00666666667 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_5_4">
+          <pose>1.028 -0.02 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_0_5_5">
+          <pose>1.028 -0.0333333333 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_white">
+          <pose>-1.029 0 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.096 0.096</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_0_0">
+          <pose>-1.028 -0.0333333333 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_0_1">
+          <pose>-1.028 -0.02 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_0_2">
+          <pose>-1.028 -0.00666666667 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_0_3">
+          <pose>-1.028 0.00666666667 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_0_4">
+          <pose>-1.028 0.02 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_0_5">
+          <pose>-1.028 0.0333333333 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_1_0">
+          <pose>-1.028 -0.0333333333 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_1_1">
+          <pose>-1.028 -0.02 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_1_2">
+          <pose>-1.028 -0.00666666667 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_1_3">
+          <pose>-1.028 0.00666666667 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_1_4">
+          <pose>-1.028 0.02 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_1_5">
+          <pose>-1.028 0.0333333333 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_2_0">
+          <pose>-1.028 -0.0333333333 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_2_5">
+          <pose>-1.028 0.0333333333 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_3_0">
+          <pose>-1.028 -0.0333333333 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_3_2">
+          <pose>-1.028 -0.00666666667 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_3_3">
+          <pose>-1.028 0.00666666667 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_3_5">
+          <pose>-1.028 0.0333333333 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_4_0">
+          <pose>-1.028 -0.0333333333 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_4_2">
+          <pose>-1.028 -0.00666666667 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_4_4">
+          <pose>-1.028 0.02 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_4_5">
+          <pose>-1.028 0.0333333333 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_5_0">
+          <pose>-1.028 -0.0333333333 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_5_1">
+          <pose>-1.028 -0.02 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_5_2">
+          <pose>-1.028 -0.00666666667 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_5_3">
+          <pose>-1.028 0.00666666667 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_5_4">
+          <pose>-1.028 0.02 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_1_5_5">
+          <pose>-1.028 0.0333333333 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.001 0.0133333333 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_white">
+          <pose>0 0.744 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.096 0.001 0.096</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_0_0">
+          <pose>-0.0333333333 0.743 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_0_1">
+          <pose>-0.02 0.743 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_0_2">
+          <pose>-0.00666666667 0.743 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_0_3">
+          <pose>0.00666666667 0.743 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_0_4">
+          <pose>0.02 0.743 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_0_5">
+          <pose>0.0333333333 0.743 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_1_0">
+          <pose>-0.0333333333 0.743 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_1_1">
+          <pose>-0.02 0.743 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_1_2">
+          <pose>-0.00666666667 0.743 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_1_5">
+          <pose>0.0333333333 0.743 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_2_0">
+          <pose>-0.0333333333 0.743 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_2_1">
+          <pose>-0.02 0.743 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_2_2">
+          <pose>-0.00666666667 0.743 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_2_5">
+          <pose>0.0333333333 0.743 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_3_0">
+          <pose>-0.0333333333 0.743 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_3_1">
+          <pose>-0.02 0.743 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_3_2">
+          <pose>-0.00666666667 0.743 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_3_4">
+          <pose>0.02 0.743 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_3_5">
+          <pose>0.0333333333 0.743 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_4_0">
+          <pose>-0.0333333333 0.743 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_4_3">
+          <pose>0.00666666667 0.743 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_4_5">
+          <pose>0.0333333333 0.743 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_5_0">
+          <pose>-0.0333333333 0.743 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_5_1">
+          <pose>-0.02 0.743 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_5_2">
+          <pose>-0.00666666667 0.743 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_5_3">
+          <pose>0.00666666667 0.743 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_5_4">
+          <pose>0.02 0.743 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_2_5_5">
+          <pose>0.0333333333 0.743 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_white">
+          <pose>0 -0.744 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.096 0.001 0.096</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_0_0">
+          <pose>0.0333333333 -0.743 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_0_1">
+          <pose>0.02 -0.743 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_0_2">
+          <pose>0.00666666667 -0.743 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_0_3">
+          <pose>-0.00666666667 -0.743 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_0_4">
+          <pose>-0.02 -0.743 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_0_5">
+          <pose>-0.0333333333 -0.743 0.183333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_1_0">
+          <pose>0.0333333333 -0.743 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_1_2">
+          <pose>0.00666666667 -0.743 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_1_3">
+          <pose>-0.00666666667 -0.743 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_1_5">
+          <pose>-0.0333333333 -0.743 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_2_0">
+          <pose>0.0333333333 -0.743 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_2_2">
+          <pose>0.00666666667 -0.743 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_2_3">
+          <pose>-0.00666666667 -0.743 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_2_5">
+          <pose>-0.0333333333 -0.743 0.156666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_3_0">
+          <pose>0.0333333333 -0.743 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_3_1">
+          <pose>0.02 -0.743 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_3_3">
+          <pose>-0.00666666667 -0.743 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_3_4">
+          <pose>-0.02 -0.743 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_3_5">
+          <pose>-0.0333333333 -0.743 0.143333333 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_4_0">
+          <pose>0.0333333333 -0.743 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_4_1">
+          <pose>0.02 -0.743 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_4_4">
+          <pose>-0.02 -0.743 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_4_5">
+          <pose>-0.0333333333 -0.743 0.13 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_5_0">
+          <pose>0.0333333333 -0.743 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_5_1">
+          <pose>0.02 -0.743 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_5_2">
+          <pose>0.00666666667 -0.743 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_5_3">
+          <pose>-0.00666666667 -0.743 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_5_4">
+          <pose>-0.02 -0.743 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="aruco_3_5_5">
+          <pose>-0.0333333333 -0.743 0.116666667 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0133333333 0.001 0.0133333333</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <physics name="closed_chain" type="dart">
+      <max_step_size>.0002</max_step_size>
+      <dart><solver><solver_type>pgs</solver_type></solver></dart>
+    </physics>
+    <model name="snoop">
+      <pose>0 0 0.104 0 0 0</pose>
+      <link name="base">
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <mass>0.37</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.00019104333333333335</ixx>
+            <iyy>0.0005610433333333333</iyy>
+            <izz>0.0006721666666666668</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="collision_1">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.13 0.07 0.036</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="classic_wavego_body">
+          <pose>0 0 -.024 0 0 0</pose>
+          <geometry>
+            <mesh>
+              <uri>file:///home/adembch/Documents/GitHub/snoop_dog-team-repo/assets/meshes/wavego_base_link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.4 .43 .48 1</ambient>
+            <diffuse>.6 .64 .7 1</diffuse>
+          </material>
+        </visual>
+        <sensor name="front_camera" type="camera">
+          <pose>.105 0 .015 0 0 0</pose>
+          <topic>/snoop/camera/image</topic>
+          <always_on>true</always_on>
+          <update_rate>20</update_rate>
+          <camera>
+            <horizontal_fov>1.3962634</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>.02</near>
+              <far>5</far>
+            </clip>
+          </camera>
+        </sensor>
+      </link>
+      <link name="leg0_hip">
+        <pose>0.055 0.035 0 0.0613592315 0 0</pose>
+        <inertial>
+          <mass>0.015</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>4.859999999999999e-07</ixx>
+            <iyy>4.859999999999999e-07</iyy>
+            <izz>4.859999999999999e-07</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_2">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.009</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_2">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.009</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="motor_2" type="revolute">
+        <parent>base</parent>
+        <child>leg0_hip</child>
+        <pose relative_to="leg0_hip">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-0.5</lower>
+            <upper>0.5</upper>
+            <effort>0.5099458</effort>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg0_fore">
+        <pose>0.0611 0.0541139619 0.0011742921 0.0896319924 -0.816115966 -0.0653781755</pose>
+        <inertial>
+          <mass>0.006</mass>
+          <pose>0 0 -0.02 0 0 0</pose>
+          <inertia>
+            <ixx>9.842363636363637e-07</ixx>
+            <iyy>9.842363636363637e-07</iyy>
+            <izz>2.6509090909090914e-08</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_3">
+          <pose>5.20417043e-18 2.16840434e-19 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_3">
+          <pose>5.20417043e-18 2.16840434e-19 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="motor_0" type="revolute">
+        <parent>leg0_hip</parent>
+        <child>leg0_fore</child>
+        <pose relative_to="leg0_fore">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-0.8</lower>
+            <upper>0.8</upper>
+            <effort>0.5099458</effort>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg0_rod">
+        <pose>0.0902945629 0.0557906972 -0.0261179422 0.0941930844 0.860610497 0.0715108621</pose>
+        <inertial>
+          <mass>0.004</mass>
+          <pose>0 0 -0.02 0 0 0</pose>
+          <inertia>
+            <ixx>6.334615384615385e-07</ixx>
+            <iyy>6.334615384615385e-07</iyy>
+            <izz>1.2307692307692308e-08</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_4">
+          <pose>-8.67361738e-18 2.16840434e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.0025</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_4">
+          <pose>-8.67361738e-18 2.16840434e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.0025</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="passive_0_rod" type="revolute">
+        <parent>leg0_fore</parent>
+        <child>leg0_rod</child>
+        <pose relative_to="leg0_rod">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg0_back">
+        <pose>0.0489 0.0541139619 0.0011742921 0.0750027481 0.612267558 0.0431601156</pose>
+        <inertial>
+          <mass>0.006</mass>
+          <pose>0 0 -0.02 0 0 0</pose>
+          <inertia>
+            <ixx>9.842363636363637e-07</ixx>
+            <iyy>9.842363636363637e-07</iyy>
+            <izz>2.6509090909090914e-08</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_5">
+          <pose>-1.73472348e-18 -2.16840434e-19 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_5">
+          <pose>-1.73472348e-18 -2.16840434e-19 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="motor_1" type="revolute">
+        <parent>leg0_hip</parent>
+        <child>leg0_back</child>
+        <pose relative_to="leg0_back">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-0.8</lower>
+            <upper>0.8</upper>
+            <effort>0.5099458</effort>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg0_shank">
+        <pose>0.0258676723 0.056119358 -0.0314675563 0.11789121 -1.02235988 -0.100727986</pose>
+        <inertial>
+          <mass>0.015</mass>
+          <pose>-0.0102692 0 -0.0524995533 0.389074397 0 1.57079633</pose>
+          <inertia>
+            <ixx>1.1286970681744785e-05</ixx>
+            <iyy>9.88094571586037e-06</iyy>
+            <izz>1.5024302618638033e-06</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_6">
+          <pose>-3.46944695e-18 1.51788304e-18 -0.03579515 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0715903</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_6">
+          <pose>-3.46944695e-18 1.51788304e-18 -0.03579515 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0715903</length>
+            </capsule>
+          </geometry>
+        </collision>
+        <visual name="visual_7">
+          <pose>-0.0154038 1.73472348e-18 -0.0715903 -3.40571431e-18 1.57079633 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0308076</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_7">
+          <pose>-0.0154038 1.73472348e-18 -0.0715903 -3.40571431e-18 1.57079633 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0308076</length>
+            </capsule>
+          </geometry>
+        </collision>
+        <visual name="visual_8">
+          <pose>-0.0308076 0 -0.0715903 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.006</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1.0</ambient>
+            <diffuse>0.1 0.1 0.1 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_8">
+          <pose>-0.0308076 0 -0.0715903 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.006</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="passive_0_shank" type="revolute">
+        <parent>leg0_back</parent>
+        <child>leg0_shank</child>
+        <pose relative_to="leg0_shank">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg1_hip">
+        <pose>-0.055 0.035 0 0.0613592315 0 0</pose>
+        <inertial>
+          <mass>0.015</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>4.859999999999999e-07</ixx>
+            <iyy>4.859999999999999e-07</iyy>
+            <izz>4.859999999999999e-07</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_9">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.009</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_9">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.009</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="motor_3" type="revolute">
+        <parent>base</parent>
+        <child>leg1_hip</child>
+        <pose relative_to="leg1_hip">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>-0.5</lower>
+            <upper>0.5</upper>
+            <effort>0.5099458</effort>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg1_fore">
+        <pose>-0.0489 0.0541139619 0.0011742921 0.0677917923 -0.438855983 -0.0288412212</pose>
+        <inertial>
+          <mass>0.006</mass>
+          <pose>0 0 -0.02 0 0 0</pose>
+          <inertia>
+            <ixx>9.842363636363637e-07</ixx>
+            <iyy>9.842363636363637e-07</iyy>
+            <izz>2.6509090909090914e-08</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_10">
+          <pose>1.73472348e-18 -2.38524478e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_10">
+          <pose>1.73472348e-18 -2.38524478e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="motor_4" type="revolute">
+        <parent>leg1_hip</parent>
+        <child>leg1_fore</child>
+        <pose relative_to="leg1_fore">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-0.8</lower>
+            <upper>0.8</upper>
+            <effort>0.5099458</effort>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg1_rod">
+        <pose>-0.0318717894 0.0563334337 -0.0349520693 0.151965727 1.15373636 0.139114888</pose>
+        <inertial>
+          <mass>0.004</mass>
+          <pose>0 0 -0.02 0 0 0</pose>
+          <inertia>
+            <ixx>6.334615384615385e-07</ixx>
+            <iyy>6.334615384615385e-07</iyy>
+            <izz>1.2307692307692308e-08</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_11">
+          <pose>2.60208521e-18 3.03576608e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.0025</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_11">
+          <pose>2.60208521e-18 3.03576608e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.0025</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="passive_1_rod" type="revolute">
+        <parent>leg1_fore</parent>
+        <child>leg1_rod</child>
+        <pose relative_to="leg1_rod">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg1_back">
+        <pose>-0.0611 0.0541139619 0.0011742921 0.110978869 0.984019221 0.0925316603</pose>
+        <inertial>
+          <mass>0.006</mass>
+          <pose>0 0 -0.02 0 0 0</pose>
+          <inertia>
+            <ixx>9.842363636363637e-07</ixx>
+            <iyy>9.842363636363637e-07</iyy>
+            <izz>2.6509090909090914e-08</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_12">
+          <pose>1.73472348e-18 -1.62630326e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_12">
+          <pose>1.73472348e-18 -1.62630326e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="motor_5" type="revolute">
+        <parent>leg1_hip</parent>
+        <child>leg1_back</child>
+        <pose relative_to="leg1_back">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-0.8</lower>
+            <upper>0.8</upper>
+            <effort>0.5099458</effort>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg1_shank">
+        <pose>-0.0944719804 0.0554662349 -0.0208366661 0.0808512703 -0.708612309 -0.052682609</pose>
+        <inertial>
+          <mass>0.015</mass>
+          <pose>-0.0102692 0 -0.0524995533 0.389074397 0 1.57079633</pose>
+          <inertia>
+            <ixx>1.1286970681744785e-05</ixx>
+            <iyy>9.88094571586037e-06</iyy>
+            <izz>1.5024302618638033e-06</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_13">
+          <pose>6.9388939e-18 2.16840434e-19 -0.03579515 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0715903</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_13">
+          <pose>6.9388939e-18 2.16840434e-19 -0.03579515 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0715903</length>
+            </capsule>
+          </geometry>
+        </collision>
+        <visual name="visual_14">
+          <pose>-0.0154038 -8.67361738e-19 -0.0715903 -1.72604995e-17 1.57079633 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0308076</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_14">
+          <pose>-0.0154038 -8.67361738e-19 -0.0715903 -1.72604995e-17 1.57079633 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0308076</length>
+            </capsule>
+          </geometry>
+        </collision>
+        <visual name="visual_15">
+          <pose>-0.0308076 -8.67361738e-19 -0.0715903 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.006</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1.0</ambient>
+            <diffuse>0.1 0.1 0.1 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_15">
+          <pose>-0.0308076 -8.67361738e-19 -0.0715903 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.006</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="passive_1_shank" type="revolute">
+        <parent>leg1_back</parent>
+        <child>leg1_shank</child>
+        <pose relative_to="leg1_shank">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg2_hip">
+        <pose>0.055 -0.035 0 -0.0613592315 0 0</pose>
+        <inertial>
+          <mass>0.015</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>4.859999999999999e-07</ixx>
+            <iyy>4.859999999999999e-07</iyy>
+            <izz>4.859999999999999e-07</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_16">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.009</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_16">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.009</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="motor_8" type="revolute">
+        <parent>base</parent>
+        <child>leg2_hip</child>
+        <pose relative_to="leg2_hip">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>-1 0 0</xyz>
+          <limit>
+            <lower>-0.5</lower>
+            <upper>0.5</upper>
+            <effort>0.5099458</effort>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg2_fore">
+        <pose>0.0611 -0.0541139619 0.0011742921 -0.0896319924 -0.816115966 0.0653781755</pose>
+        <inertial>
+          <mass>0.006</mass>
+          <pose>0 0 -0.02 0 0 0</pose>
+          <inertia>
+            <ixx>9.842363636363637e-07</ixx>
+            <iyy>9.842363636363637e-07</iyy>
+            <izz>2.6509090909090914e-08</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_17">
+          <pose>5.20417043e-18 -2.16840434e-19 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_17">
+          <pose>5.20417043e-18 -2.16840434e-19 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="motor_6" type="revolute">
+        <parent>leg2_hip</parent>
+        <child>leg2_fore</child>
+        <pose relative_to="leg2_fore">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-0.8</lower>
+            <upper>0.8</upper>
+            <effort>0.5099458</effort>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg2_rod">
+        <pose>0.0902945629 -0.0557906972 -0.0261179422 -0.0941930844 0.860610497 -0.0715108621</pose>
+        <inertial>
+          <mass>0.004</mass>
+          <pose>0 0 -0.02 0 0 0</pose>
+          <inertia>
+            <ixx>6.334615384615385e-07</ixx>
+            <iyy>6.334615384615385e-07</iyy>
+            <izz>1.2307692307692308e-08</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_18">
+          <pose>-8.67361738e-18 -2.16840434e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.0025</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_18">
+          <pose>-8.67361738e-18 -2.16840434e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.0025</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="passive_2_rod" type="revolute">
+        <parent>leg2_fore</parent>
+        <child>leg2_rod</child>
+        <pose relative_to="leg2_rod">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg2_back">
+        <pose>0.0489 -0.0541139619 0.0011742921 -0.0750027481 0.612267558 -0.0431601156</pose>
+        <inertial>
+          <mass>0.006</mass>
+          <pose>0 0 -0.02 0 0 0</pose>
+          <inertia>
+            <ixx>9.842363636363637e-07</ixx>
+            <iyy>9.842363636363637e-07</iyy>
+            <izz>2.6509090909090914e-08</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_19">
+          <pose>-1.73472348e-18 2.16840434e-19 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_19">
+          <pose>-1.73472348e-18 2.16840434e-19 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="motor_7" type="revolute">
+        <parent>leg2_hip</parent>
+        <child>leg2_back</child>
+        <pose relative_to="leg2_back">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-0.8</lower>
+            <upper>0.8</upper>
+            <effort>0.5099458</effort>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg2_shank">
+        <pose>0.0258676723 -0.056119358 -0.0314675563 -0.11789121 -1.02235988 0.100727986</pose>
+        <inertial>
+          <mass>0.015</mass>
+          <pose>-0.0102692 0 -0.0524995533 0.389074397 0 1.57079633</pose>
+          <inertia>
+            <ixx>1.1286970681744785e-05</ixx>
+            <iyy>9.88094571586037e-06</iyy>
+            <izz>1.5024302618638033e-06</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_20">
+          <pose>-3.46944695e-18 -1.51788304e-18 -0.03579515 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0715903</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_20">
+          <pose>-3.46944695e-18 -1.51788304e-18 -0.03579515 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0715903</length>
+            </capsule>
+          </geometry>
+        </collision>
+        <visual name="visual_21">
+          <pose>-0.0154038 -1.73472348e-18 -0.0715903 3.40571431e-18 1.57079633 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0308076</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_21">
+          <pose>-0.0154038 -1.73472348e-18 -0.0715903 3.40571431e-18 1.57079633 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0308076</length>
+            </capsule>
+          </geometry>
+        </collision>
+        <visual name="visual_22">
+          <pose>-0.0308076 0 -0.0715903 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.006</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1.0</ambient>
+            <diffuse>0.1 0.1 0.1 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_22">
+          <pose>-0.0308076 0 -0.0715903 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.006</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="passive_2_shank" type="revolute">
+        <parent>leg2_back</parent>
+        <child>leg2_shank</child>
+        <pose relative_to="leg2_shank">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg3_hip">
+        <pose>-0.055 -0.035 0 -0.0613592315 0 0</pose>
+        <inertial>
+          <mass>0.015</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>4.859999999999999e-07</ixx>
+            <iyy>4.859999999999999e-07</iyy>
+            <izz>4.859999999999999e-07</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_23">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.009</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_23">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.009</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="motor_9" type="revolute">
+        <parent>base</parent>
+        <child>leg3_hip</child>
+        <pose relative_to="leg3_hip">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>-1 0 0</xyz>
+          <limit>
+            <lower>-0.5</lower>
+            <upper>0.5</upper>
+            <effort>0.5099458</effort>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg3_fore">
+        <pose>-0.0489 -0.0541139619 0.0011742921 -0.0677917923 -0.438855983 0.0288412212</pose>
+        <inertial>
+          <mass>0.006</mass>
+          <pose>0 0 -0.02 0 0 0</pose>
+          <inertia>
+            <ixx>9.842363636363637e-07</ixx>
+            <iyy>9.842363636363637e-07</iyy>
+            <izz>2.6509090909090914e-08</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_24">
+          <pose>1.73472348e-18 2.38524478e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_24">
+          <pose>1.73472348e-18 2.38524478e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="motor_10" type="revolute">
+        <parent>leg3_hip</parent>
+        <child>leg3_fore</child>
+        <pose relative_to="leg3_fore">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-0.8</lower>
+            <upper>0.8</upper>
+            <effort>0.5099458</effort>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg3_rod">
+        <pose>-0.0318717894 -0.0563334337 -0.0349520693 -0.151965727 1.15373636 -0.139114888</pose>
+        <inertial>
+          <mass>0.004</mass>
+          <pose>0 0 -0.02 0 0 0</pose>
+          <inertia>
+            <ixx>6.334615384615385e-07</ixx>
+            <iyy>6.334615384615385e-07</iyy>
+            <izz>1.2307692307692308e-08</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_25">
+          <pose>2.60208521e-18 -3.03576608e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.0025</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_25">
+          <pose>2.60208521e-18 -3.03576608e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.0025</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="passive_3_rod" type="revolute">
+        <parent>leg3_fore</parent>
+        <child>leg3_rod</child>
+        <pose relative_to="leg3_rod">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg3_back">
+        <pose>-0.0611 -0.0541139619 0.0011742921 -0.110978869 0.984019221 -0.0925316603</pose>
+        <inertial>
+          <mass>0.006</mass>
+          <pose>0 0 -0.02 0 0 0</pose>
+          <inertia>
+            <ixx>9.842363636363637e-07</ixx>
+            <iyy>9.842363636363637e-07</iyy>
+            <izz>2.6509090909090914e-08</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_26">
+          <pose>1.73472348e-18 1.62630326e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_26">
+          <pose>1.73472348e-18 1.62630326e-18 -0.02 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.04</length>
+            </capsule>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="motor_11" type="revolute">
+        <parent>leg3_hip</parent>
+        <child>leg3_back</child>
+        <pose relative_to="leg3_back">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-0.8</lower>
+            <upper>0.8</upper>
+            <effort>0.5099458</effort>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg3_shank">
+        <pose>-0.0944719804 -0.0554662349 -0.0208366661 -0.0808512703 -0.708612309 0.052682609</pose>
+        <inertial>
+          <mass>0.015</mass>
+          <pose>-0.0102692 0 -0.0524995533 0.389074397 0 1.57079633</pose>
+          <inertia>
+            <ixx>1.1286970681744785e-05</ixx>
+            <iyy>9.88094571586037e-06</iyy>
+            <izz>1.5024302618638033e-06</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="visual_27">
+          <pose>6.9388939e-18 -2.16840434e-19 -0.03579515 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0715903</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_27">
+          <pose>6.9388939e-18 -2.16840434e-19 -0.03579515 0 0 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0715903</length>
+            </capsule>
+          </geometry>
+        </collision>
+        <visual name="visual_28">
+          <pose>-0.0154038 8.67361738e-19 -0.0715903 1.72604995e-17 1.57079633 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0308076</length>
+            </capsule>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1.0</ambient>
+            <diffuse>0.5 0.5 0.5 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_28">
+          <pose>-0.0154038 8.67361738e-19 -0.0715903 1.72604995e-17 1.57079633 0</pose>
+          <geometry>
+            <capsule>
+              <radius>0.003</radius>
+              <length>0.0308076</length>
+            </capsule>
+          </geometry>
+        </collision>
+        <visual name="visual_29">
+          <pose>-0.0308076 8.67361738e-19 -0.0715903 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.006</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1.0</ambient>
+            <diffuse>0.1 0.1 0.1 1.0</diffuse>
+          </material>
+        </visual>
+        <collision name="collision_29">
+          <pose>-0.0308076 8.67361738e-19 -0.0715903 0 0 0</pose>
+          <geometry>
+            <sphere>
+              <radius>0.006</radius>
+            </sphere>
+          </geometry>
+        </collision>
+      </link>
+      <joint name="passive_3_shank" type="revolute">
+        <parent>leg3_back</parent>
+        <child>leg3_shank</child>
+        <pose relative_to="leg3_shank">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name="leg0_closure_dummy">
+        <pose>0.0599077491 0.0573857927 -0.0520813244 0.11789121 -1.02235988 -0.100727986</pose>
+        <inertial>
+          <mass>1e-05</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>1e-09</ixx>
+            <iyy>1e-09</iyy>
+            <izz>1e-09</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="leg0_closure_tip">
+        <pose>0.0599077491 0.0573857927 -0.0520813244 0.11789121 -1.02235988 -0.100727986</pose>
+        <inertial>
+          <mass>1e-05</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>1e-09</ixx>
+            <iyy>1e-09</iyy>
+            <izz>1e-09</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+      <joint name="leg0_closure_hinge" type="revolute">
+        <parent>leg0_rod</parent>
+        <child>leg0_closure_dummy</child>
+        <pose relative_to="leg0_closure_dummy">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="leg0_closure_tip_fixed" type="fixed">
+        <parent>leg0_shank</parent>
+        <child>leg0_closure_tip</child>
+      </joint>
+      <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+        <parent_link>leg0_closure_tip</parent_link>
+        <child_model>snoop</child_model>
+        <child_link>leg0_closure_dummy</child_link>
+      </plugin>
+      <link name="leg1_closure_dummy">
+        <pose>-0.0685120952 0.0573174128 -0.0509683042 0.0808512703 -0.708612309 -0.052682609</pose>
+        <inertial>
+          <mass>1e-05</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>1e-09</ixx>
+            <iyy>1e-09</iyy>
+            <izz>1e-09</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="leg1_closure_tip">
+        <pose>-0.0685120952 0.0573174128 -0.0509683042 0.0808512703 -0.708612309 -0.052682609</pose>
+        <inertial>
+          <mass>1e-05</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>1e-09</ixx>
+            <iyy>1e-09</iyy>
+            <izz>1e-09</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+      <joint name="leg1_closure_hinge" type="revolute">
+        <parent>leg1_rod</parent>
+        <child>leg1_closure_dummy</child>
+        <pose relative_to="leg1_closure_dummy">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="leg1_closure_tip_fixed" type="fixed">
+        <parent>leg1_shank</parent>
+        <child>leg1_closure_tip</child>
+      </joint>
+      <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+        <parent_link>leg1_closure_tip</parent_link>
+        <child_model>snoop</child_model>
+        <child_link>leg1_closure_dummy</child_link>
+      </plugin>
+      <link name="leg2_closure_dummy">
+        <pose>0.0599077491 -0.0573857927 -0.0520813244 -0.11789121 -1.02235988 0.100727986</pose>
+        <inertial>
+          <mass>1e-05</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>1e-09</ixx>
+            <iyy>1e-09</iyy>
+            <izz>1e-09</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="leg2_closure_tip">
+        <pose>0.0599077491 -0.0573857927 -0.0520813244 -0.11789121 -1.02235988 0.100727986</pose>
+        <inertial>
+          <mass>1e-05</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>1e-09</ixx>
+            <iyy>1e-09</iyy>
+            <izz>1e-09</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+      <joint name="leg2_closure_hinge" type="revolute">
+        <parent>leg2_rod</parent>
+        <child>leg2_closure_dummy</child>
+        <pose relative_to="leg2_closure_dummy">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="leg2_closure_tip_fixed" type="fixed">
+        <parent>leg2_shank</parent>
+        <child>leg2_closure_tip</child>
+      </joint>
+      <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+        <parent_link>leg2_closure_tip</parent_link>
+        <child_model>snoop</child_model>
+        <child_link>leg2_closure_dummy</child_link>
+      </plugin>
+      <link name="leg3_closure_dummy">
+        <pose>-0.0685120952 -0.0573174128 -0.0509683042 -0.0808512703 -0.708612309 0.052682609</pose>
+        <inertial>
+          <mass>1e-05</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>1e-09</ixx>
+            <iyy>1e-09</iyy>
+            <izz>1e-09</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="leg3_closure_tip">
+        <pose>-0.0685120952 -0.0573174128 -0.0509683042 -0.0808512703 -0.708612309 0.052682609</pose>
+        <inertial>
+          <mass>1e-05</mass>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>1e-09</ixx>
+            <iyy>1e-09</iyy>
+            <izz>1e-09</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+      <joint name="leg3_closure_hinge" type="revolute">
+        <parent>leg3_rod</parent>
+        <child>leg3_closure_dummy</child>
+        <pose relative_to="leg3_closure_dummy">0 0 0 0 0 0</pose>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <damping>.01</damping>
+          </dynamics>
+        </axis>
+      </joint>
+      <joint name="leg3_closure_tip_fixed" type="fixed">
+        <parent>leg3_shank</parent>
+        <child>leg3_closure_tip</child>
+      </joint>
+      <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+        <parent_link>leg3_closure_tip</parent_link>
+        <child_model>snoop</child_model>
+        <child_link>leg3_closure_dummy</child_link>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>motor_0</joint_name>
+        <topic>/snoop/motor_targets</topic>
+        <use_actuator_msg>true</use_actuator_msg>
+        <actuator_number>0</actuator_number>
+        <p_gain>10.0</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0.03</d_gain>
+        <cmd_max>0.5099458</cmd_max>
+        <cmd_min>-0.5099458</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>motor_1</joint_name>
+        <topic>/snoop/motor_targets</topic>
+        <use_actuator_msg>true</use_actuator_msg>
+        <actuator_number>1</actuator_number>
+        <p_gain>10.0</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0.03</d_gain>
+        <cmd_max>0.5099458</cmd_max>
+        <cmd_min>-0.5099458</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>motor_2</joint_name>
+        <topic>/snoop/motor_targets</topic>
+        <use_actuator_msg>true</use_actuator_msg>
+        <actuator_number>2</actuator_number>
+        <p_gain>10.0</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0.03</d_gain>
+        <cmd_max>0.5099458</cmd_max>
+        <cmd_min>-0.5099458</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>motor_3</joint_name>
+        <topic>/snoop/motor_targets</topic>
+        <use_actuator_msg>true</use_actuator_msg>
+        <actuator_number>3</actuator_number>
+        <p_gain>10.0</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0.03</d_gain>
+        <cmd_max>0.5099458</cmd_max>
+        <cmd_min>-0.5099458</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>motor_4</joint_name>
+        <topic>/snoop/motor_targets</topic>
+        <use_actuator_msg>true</use_actuator_msg>
+        <actuator_number>4</actuator_number>
+        <p_gain>10.0</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0.03</d_gain>
+        <cmd_max>0.5099458</cmd_max>
+        <cmd_min>-0.5099458</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>motor_5</joint_name>
+        <topic>/snoop/motor_targets</topic>
+        <use_actuator_msg>true</use_actuator_msg>
+        <actuator_number>5</actuator_number>
+        <p_gain>10.0</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0.03</d_gain>
+        <cmd_max>0.5099458</cmd_max>
+        <cmd_min>-0.5099458</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>motor_6</joint_name>
+        <topic>/snoop/motor_targets</topic>
+        <use_actuator_msg>true</use_actuator_msg>
+        <actuator_number>6</actuator_number>
+        <p_gain>10.0</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0.03</d_gain>
+        <cmd_max>0.5099458</cmd_max>
+        <cmd_min>-0.5099458</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>motor_7</joint_name>
+        <topic>/snoop/motor_targets</topic>
+        <use_actuator_msg>true</use_actuator_msg>
+        <actuator_number>7</actuator_number>
+        <p_gain>10.0</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0.03</d_gain>
+        <cmd_max>0.5099458</cmd_max>
+        <cmd_min>-0.5099458</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>motor_8</joint_name>
+        <topic>/snoop/motor_targets</topic>
+        <use_actuator_msg>true</use_actuator_msg>
+        <actuator_number>8</actuator_number>
+        <p_gain>10.0</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0.03</d_gain>
+        <cmd_max>0.5099458</cmd_max>
+        <cmd_min>-0.5099458</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>motor_9</joint_name>
+        <topic>/snoop/motor_targets</topic>
+        <use_actuator_msg>true</use_actuator_msg>
+        <actuator_number>9</actuator_number>
+        <p_gain>10.0</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0.03</d_gain>
+        <cmd_max>0.5099458</cmd_max>
+        <cmd_min>-0.5099458</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>motor_10</joint_name>
+        <topic>/snoop/motor_targets</topic>
+        <use_actuator_msg>true</use_actuator_msg>
+        <actuator_number>10</actuator_number>
+        <p_gain>10.0</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0.03</d_gain>
+        <cmd_max>0.5099458</cmd_max>
+        <cmd_min>-0.5099458</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>motor_11</joint_name>
+        <topic>/snoop/motor_targets</topic>
+        <use_actuator_msg>true</use_actuator_msg>
+        <actuator_number>11</actuator_number>
+        <p_gain>10.0</p_gain>
+        <i_gain>0</i_gain>
+        <d_gain>0.03</d_gain>
+        <cmd_max>0.5099458</cmd_max>
+        <cmd_min>-0.5099458</cmd_min>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+        <update_rate>100</update_rate>
+      </plugin>
+      <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>snoop/odom</odom_frame>
+        <robot_base_frame>snoop/base_link</robot_base_frame>
+        <dimensions>3</dimensions>
+      </plugin>
+    </model>
+  </world>
+</sdf>
