@@ -4,8 +4,14 @@ Panels:
 Visualization Manager:
   Class: ""
   Global Options:
-    Fixed Frame: snoop/odom
+    Fixed Frame: map
   Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Carte de l'arène
+      Enabled: true
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
     - Class: rviz_default_plugins/Grid
       Name: Grid
       Enabled: true
@@ -14,12 +20,13 @@ Visualization Manager:
     - Class: rviz_default_plugins/MarkerArray
       Name: Arène et ArUco
       Enabled: true
-      Marker Topic:
+      Topic:
         Value: /snoop/arena
         Durability Policy: Transient Local
     - Class: rviz_default_plugins/RobotModel
       Name: Snoop
       Enabled: true
+      TF Prefix: snoop
       Description Source: Topic
       Description Topic:
         Value: /snoop/robot_description
@@ -27,14 +34,14 @@ Visualization Manager:
     - Class: rviz_default_plugins/Image
       Name: Caméra frontale
       Enabled: true
-      Image Topic:
+      Topic:
         Value: /snoop/camera/image
         Reliability Policy: Best Effort
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 1.5
+      Distance: 2.4
       Focal Point:
-        X: 0
-        Y: 0
+        X: 1.0
+        Y: 0.735
         Z: 0

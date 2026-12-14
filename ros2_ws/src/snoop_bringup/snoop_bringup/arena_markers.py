@@ -22,9 +22,10 @@ class ArenaMarkers(Node):
             if name not in ('floor', 'north', 'south', 'east', 'west') and not name.startswith('course_') and not (name.startswith('aruco_') and name.endswith('_white')):
                 continue
             pos = [float(v) for v in visual.findtext('pose').split()]
+            pos[0] += 1.0; pos[1] += .735
             size = [float(v) for v in visual.findtext('geometry/box/size').split()]
             color = [float(v) for v in visual.findtext('material/diffuse').split()]
-            marker = Marker(); marker.header.frame_id = 'snoop/odom'
+            marker = Marker(); marker.header.frame_id = 'map'
             marker.ns = 'arena'; marker.id = len(self.markers.markers); marker.type = Marker.CUBE; marker.action = Marker.ADD
             marker.pose.position.x, marker.pose.position.y, marker.pose.position.z = pos[:3]
             marker.pose.orientation.w = 1.0
@@ -32,7 +33,7 @@ class ArenaMarkers(Node):
             marker.color.r, marker.color.g, marker.color.b, marker.color.a = color
             self.markers.markers.append(marker)
             if name.startswith('aruco_'):
-                text = Marker(); text.header.frame_id = 'snoop/odom'; text.ns = 'aruco_ids'; text.id = int(name.split('_')[1])
+                text = Marker(); text.header.frame_id = 'map'; text.ns = 'aruco_ids'; text.id = int(name.split('_')[1])
                 text.type = Marker.TEXT_VIEW_FACING; text.action = Marker.ADD
                 text.pose.position.x, text.pose.position.y, text.pose.position.z = pos[0], pos[1], pos[2] + .075
                 text.pose.orientation.w = 1.0; text.scale.z = .04
