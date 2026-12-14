@@ -6,7 +6,6 @@ app_dir="${HOME}/wavego_pro/ugv_rpi"
 marker="${workspace}/pi/restore-constructor-app"
 # Stop the producer before tearing down the serial-owning container.
 if sudo docker inspect -f '{{.State.Running}}' snoopdog-robot 2>/dev/null | grep -qx true; then
-    sudo docker exec snoopdog-robot pkill -INT -f '^/usr/bin/python3 /workspace/install/snoopdog_perception/lib/snoopdog_perception/line_follower ' 2>/dev/null || true
     sudo docker exec snoopdog-robot pkill -INT -f '^/usr/bin/python3 /workspace/install/snoopdog_navigation/lib/snoopdog_navigation/open_loop_controller ' 2>/dev/null || true
 fi
 if sudo docker inspect snoopdog-robot >/dev/null 2>&1; then

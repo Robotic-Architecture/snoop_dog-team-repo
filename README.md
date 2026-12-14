@@ -30,11 +30,9 @@ La Raspberry traite la caméra et transmet les commandes à l’ESP32. Le PC ser
 
 ## Installation et simulation
 
-Sur Ubuntu avec ROS 2 Jazzy et Gazebo, utiliser l’environnement Python existant :
+Sur Ubuntu, installer ROS 2 Jazzy, Gazebo et les dépendances Python du projet. Depuis la racine du dépôt, avec l’environnement Python de votre choix activé :
 
 ```bash
-cd ~/Documents/GitHub/snoop_dog-team-repo
-source /home/adembch/venvs/robotics/bin/activate
 ./scripts/build_ros.sh
 source /opt/ros/jazzy/setup.bash
 source ros2_ws/install/setup.bash
@@ -49,23 +47,15 @@ ros2 launch snoopdog_bringup snoopdog.launch.py \
 
 L’arène mesure environ **2,06 m × 1,49 m**. Elle contient douze ArUco distincts et le robot possède une caméra frontale simulée. La physique est provisoire. Pour lancer le parcours rectangulaire temporisé en simulation, ajouter `mission:=open_loop` à la commande.
 
-## Robot réel : suivi de ligne
+## Robot réel
 
-Connecter le PC au réseau Snoop, puis lancer :
-
-```bash
-cd ~/Documents/GitHub/snoop_dog-team-repo
-source /home/adembch/venvs/robotics/bin/activate
-./ros2_ws/pi/suivre-ligne-sans-affichage
-```
-
-La mission tourne sur la Raspberry et utilise la caméra du robot. Elle peut démarrer dès que la ligne est détectée. `Ctrl+C` demande son arrêt. Si nécessaire, depuis un autre terminal :
+La Raspberry utilise le firmware constructeur et les scripts disponibles dans `ros2_ws/pi/`. Pour arrêter les commandes ROS et rétablir l’application constructeur :
 
 ```bash
 ssh ws@192.168.50.5 '~/snoopdog-ros2/pi/snoopdog-stop'
 ```
 
-L’adresse ci-dessus est celle utilisée lors des essais Wi-Fi ; elle peut changer. Le lanceur utilise une clé SSH enregistrée. Une perte de connexion peut empêcher de confirmer l’arrêt à distance. Le suivi doit être revérifié après un changement de firmware ou de configuration ; retirer le cache de la caméra avant utilisation.
+Cette adresse correspond au réseau Wi-Fi Snoop utilisé lors des essais et peut varier.
 
 ## Firmware et données
 

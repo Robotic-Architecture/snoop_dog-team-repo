@@ -22,17 +22,6 @@ if sudo fuser /dev/ttyAMA0 >/dev/null 2>&1; then
     echo 'Le port /dev/ttyAMA0 est encore utilisé ; ROS ne démarre pas.' >&2
     exit 1
 fi
-case " $* " in
-    *' mission:=line_preview '*|*' mission:=line_follow '*)
-        camera_script="${workspace}/pi/camera_stream.py"
-        camera_pid=$(pgrep -f -x "${app_python} ${camera_script}" || true)
-        if [ -z "$camera_pid" ]; then
-            nohup "$app_python" "$camera_script" > "${workspace}/pi/camera.log" 2>&1 < /dev/null &
-            camera_pid=$!
-        fi
-        printf '%s\n' "$camera_pid" > "${workspace}/pi/camera.pid"
-        ;;
-esac
 if ! sudo docker run -d --name snoopdog-robot --network host --device /dev/ttyAMA0 \
     -e ROS_DOMAIN_ID=42 -e ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET -e ROS_LOCALHOST_ONLY=0 \
     -v "$workspace:/workspace" -w /workspace snoopdog-ros:jazzy \
@@ -43,8 +32,7 @@ fi
 for _ in {1..50}; do
     if sudo docker logs snoopdog-robot 2>&1 | grep -q 'Stock serial driver enabled'; then
         case " $* " in
-            *' mission:=replay '*|*' mission:=open_loop '*|*' mission:=line_follow '*) echo 'ROS démarré : la mission démarre automatiquement.' ;;
-            *' mission:=line_preview '*) echo 'Aperçu de la ligne démarré, sans commande de mouvement.' ;;
+            *' mission:=replay '*|*' mission:=open_loop '*) echo 'ROS démarré : la mission démarre automatiquement.' ;;
             *) echo 'ROS démarré ; aucune marche lancée automatiquement.' ;;
         esac
         exit 0

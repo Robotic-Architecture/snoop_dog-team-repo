@@ -15,7 +15,6 @@ def start(context):
     simulated=backend=='gazebo'
     mission=LaunchConfiguration('mission').perform(context)
     mission_enabled=mission in ('open_loop','replay')
-    line_mode=mission in ('line_preview','line_follow')
     enable_rviz=LaunchConfiguration('rviz').perform(context).lower() in ('true','1','yes')
     components={
         'snoopdog_perception':['aruco_detector'],
@@ -32,9 +31,6 @@ def start(context):
     if mission_enabled:
         # The timed mission neither detects markers nor estimates localization.
         components.pop('snoopdog_perception')
-        components.pop('snoopdog_localization')
-    if line_mode:
-        components['snoopdog_perception']=['line_follower']
         components.pop('snoopdog_localization')
     if simulated:
         components['snoopdog_simulation']=['gazebo_backend']
@@ -53,18 +49,9 @@ def start(context):
                         raise ValueError('mission:=replay requires sequence_file')
             elif name=='command_mux':
                 params['enable_open_loop']=mission_enabled
-                params['enable_navigation']=mission=='line_follow'
             elif name=='wavego_driver':
                 params['enabled']=LaunchConfiguration('hardware_enabled').perform(context).lower() in ('true','1','yes')
                 params['serial_port']=LaunchConfiguration('serial_port').perform(context)
-            elif name=='camera_front':
-                params['enabled']=line_mode
-            elif name=='line_follower':
-                params['motion_enabled']=mission=='line_follow'
-                params['target_x']=float(LaunchConfiguration('line_target_x').perform(context))
-                params['search_timeout']=float(LaunchConfiguration('line_search_timeout').perform(context))
-                for key in ('correction_deadband', 'correction_duration', 'correction_interval', 'missing_tolerance'):
-                    params[key]=float(LaunchConfiguration('line_'+key).perform(context))
             nodes.append(Node(package=package,executable=name,namespace='snoopdog',output='screen',parameters=[params]))
     if simulated and mission=='open_loop':
         nodes.append(Node(package='snoopdog_navigation',executable='square_observer',namespace='snoopdog',output='screen',
@@ -90,13 +77,7 @@ def start(context):
 def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('backend',default_value='gazebo',choices=['real','gazebo']),
-        DeclareLaunchArgument('mission',default_value='none',choices=['none','open_loop','replay','line_preview','line_follow']),
-        DeclareLaunchArgument('line_target_x',default_value='0.22'),
-        DeclareLaunchArgument('line_search_timeout',default_value='15.0'),
-        DeclareLaunchArgument('line_correction_deadband',default_value='0.06'),
-        DeclareLaunchArgument('line_correction_duration',default_value='0.18'),
-        DeclareLaunchArgument('line_correction_interval',default_value='1.0'),
-        DeclareLaunchArgument('line_missing_tolerance',default_value='0.90'),
+        DeclareLaunchArgument('mission',default_value='none',choices=['none','open_loop','replay']),
         DeclareLaunchArgument('sequence_file',default_value=''),
         DeclareLaunchArgument('hardware_enabled',default_value='false'),
         DeclareLaunchArgument('serial_port',default_value='/dev/ttyAMA0'),
