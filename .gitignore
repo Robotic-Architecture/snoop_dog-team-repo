@@ -18,6 +18,7 @@ dist/
 # Dépôts externes et données locales
 /references/
 /backups/
+/ros2_ws/results/
 
 # Documentation et rapports temporaires
 /docs/
@@ -53,11 +54,9 @@ dist/
 # Configuration éditeur
 .vscode/
 
-# Kit et traces d'agents (Codex, GPT, etc.)
-/SnoopDog_Codex_Kit/
-*[Cc]odex*
-*[Gg][Pp][Tt]*
+# Outils de développement et dossiers de travail locaux
+/*_Kit/
+/.agents/
 AGENTS.md
-CLAUDE.md
 .cursorrules
 .windsurfrules
