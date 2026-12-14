@@ -22,10 +22,17 @@ if sudo fuser /dev/ttyAMA0 >/dev/null 2>&1; then
     echo 'Le port /dev/ttyAMA0 est encore utilisé ; ROS ne démarre pas.' >&2
     exit 1
 fi
+camera_script="${workspace}/pi/camera_stream.py"
+camera_pid=$(pgrep -f -x "${app_python} ${camera_script}" || true)
+if [ -z "$camera_pid" ]; then
+    nohup "$app_python" "$camera_script" > "${workspace}/pi/camera.log" 2>&1 < /dev/null &
+    camera_pid=$!
+fi
+printf '%s\n' "$camera_pid" > "${workspace}/pi/camera.pid"
 if ! sudo docker run -d --name snoopdog-robot --network host --device /dev/ttyAMA0 \
     -e ROS_DOMAIN_ID=42 -e ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET -e ROS_LOCALHOST_ONLY=0 \
     -v "$workspace:/workspace" -w /workspace snoopdog-ros:jazzy \
-    bash -c 'source /opt/ros/jazzy/setup.bash && source /workspace/install/setup.bash && exec ros2 launch snoopdog_bringup snoopdog.launch.py backend:=real hardware_enabled:=true rviz:=false "$@"' -- "$@"; then
+    bash -c 'source /opt/ros/jazzy/setup.bash && source /workspace/install/setup.bash && exec ros2 launch snoopdog_bringup snoopdog.launch.py backend:=real hardware_enabled:=true camera_enabled:=true rviz:=false "$@"' -- "$@"; then
     echo 'Échec du lancement ; utiliser snoopdog-stop pour restaurer l’application constructeur.' >&2
     exit 1
 fi

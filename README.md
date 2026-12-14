@@ -45,7 +45,11 @@ ros2 launch snoopdog_bringup snoopdog.launch.py \
   backend:=gazebo gazebo_gui:=true rviz:=true
 ```
 
+Une fenêtre de commande s’ouvre avec Gazebo et RViz. Clique dedans, puis maintiens les flèches ou ZQSD pour avancer, reculer et tourner. Relâcher les touches, changer de fenêtre ou appuyer sur Espace arrête la consigne. `Ctrl+C` dans le terminal ferme le bringup. La carte, la caméra et les articulations sont lancées automatiquement ; aucun `ros2 run` supplémentaire n’est nécessaire. Pour lancer sans commande au clavier, ajouter `teleop:=false`.
+
 L’arène mesure **2,00 m × 1,47 m**, conformément au schéma de référence. Elle contient les douze ArUco numérotés et le parcours de 1,28 m × 0,70 m du schéma de référence ; le robot possède une caméra frontale simulée. Les positions des marqueurs reprennent les coordonnées du schéma, dont l’origine est le coin inférieur gauche ; le repère Gazebo est centré sur l’arène. Le dictionnaire 4×4 et la hauteur des marqueurs restent à confirmer sur la piste réelle. La physique est provisoire. Le modèle articulé et sa marche sont des approximations : les paramètres des servos, de la caméra et des contacts ne sont pas encore identifiés sur le robot. La commande simulée prend en charge l’avance, le recul et la rotation ; elle ne reproduit pas encore les déplacements latéraux.
+
+Dans RViz, la carte statique suit le schéma : origine au coin inférieur gauche, X vers la droite et Y vers le haut. Les ArUco sont affichés à leurs positions prévues. La localisation du robot dans la carte et leur détection restent à implémenter.
 
 Pour commander l’avance en simulation depuis un autre terminal configuré ROS 2 :
 
@@ -57,13 +61,23 @@ Arrêter la publication avec `Ctrl+C` : le contrôleur simulé arrête la marche
 
 ## Robot réel
 
-La Raspberry utilise le firmware constructeur et les scripts disponibles dans `ros2_ws/pi/`. Pour arrêter les commandes ROS et rétablir l’application constructeur :
+La Raspberry exécute les drivers série et caméra ; le PC affiche les données dans RViz. Aucun Gazebo n’est lancé.
+
+```bash
+# Sur le PC, à la racine du dépôt, après connexion au réseau du robot :
+source ros2_ws/pi/snoopdog-pc-env
+source ros2_ws/install/setup.bash
+ssh ws@192.168.50.5 '~/snoopdog-ros2/pi/snoopdog-start'
+ros2 launch snoopdog_bringup real_view.launch.py
+```
+
+Sur Ethernet, remplacer l’adresse SSH par celle de la Raspberry (adresse utilisée lors des essais : `10.42.0.225`). Ajouter `teleop:=true` pour ouvrir la commande au clavier. Le flux réel est `/snoopdog/camera/front/image_raw`, les réponses série brutes sont `/snoopdog/hardware/serial_rx` et les commandes passent par `/snoopdog/cmd_vel/manual`. Les valeurs de Twist sélectionnent des directions de marche constructeur, pas des vitesses métriques mesurées. Les réponses série ne constituent pas encore une estimation de posture ou d’odométrie. La vue réelle utilise `snoop/base_link` ; sa localisation dans `map` attend la calibration caméra et une source de pose réelle.
+
+Fermer RViz ne coupe pas les drivers distants. Pour arrêter la stack du robot et rétablir l’application constructeur :
 
 ```bash
 ssh ws@192.168.50.5 '~/snoopdog-ros2/pi/snoopdog-stop'
 ```
-
-Cette adresse correspond au réseau Wi-Fi Snoop utilisé lors des essais et peut varier.
 
 ## Firmware et données
 

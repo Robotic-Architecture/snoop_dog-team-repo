@@ -1,0 +1,25 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: snoop/base_link
+  Displays:
+    - Class: rviz_default_plugins/RobotModel
+      Name: Robot réel
+      Enabled: true
+      TF Prefix: snoop
+      Description Source: Topic
+      Description Topic:
+        Value: /snoopdog/robot_description
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/TF
+      Name: Repères
+      Enabled: true
+    - Class: rviz_default_plugins/Image
+      Name: Caméra réelle
+      Enabled: true
+      Topic:
+        Value: /snoopdog/camera/front/image_raw
+        Reliability Policy: Best Effort

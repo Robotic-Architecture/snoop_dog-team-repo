@@ -6,6 +6,7 @@ import time
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
+from std_msgs.msg import String
 
 
 def stock_command(linear_x, angular_z, threshold_linear=0.02, threshold_angular=0.05):
@@ -29,6 +30,9 @@ class WavegoDriver(Node):
         if not math.isfinite(self.timeout) or self.timeout <= 0:
             raise ValueError('command_timeout must be positive')
         self.port = None
+        self.rx_buffer=bytearray()
+        self.telemetry=self.create_publisher(String, 'hardware/serial_rx', 10)
+        self.create_timer(.02,self.read_feedback)
         self.last_received = None
         self.last_command = (0, 0)
         if self.enabled:
@@ -44,6 +48,14 @@ class WavegoDriver(Node):
             self.get_logger().info('Stock serial driver inactive; serial port not opened')
         self.create_subscription(Twist, 'cmd_vel', self.receive, 10)
         self.create_timer(0.1, self.check_timeout)
+
+    def read_feedback(self):
+        if self.port is None: return
+        self.rx_buffer.extend(self.port.read(min(self.port.in_waiting, 4096)))
+        while b'\n' in self.rx_buffer:
+            line, _, self.rx_buffer = self.rx_buffer.partition(b'\n')
+            self.telemetry.publish(String(data=line.decode('utf-8',errors='replace').strip()))
+        if len(self.rx_buffer)>65536: self.rx_buffer.clear()
 
     def send(self, command):
         payload = (json.dumps(command, separators=(',', ':')) + '\n').encode('ascii')
