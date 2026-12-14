@@ -73,6 +73,18 @@ Le firmware constructeur est dans `firmware/esp32/` et se construit avec sa conf
 
 Les checkpoints dans `runs/`, les sauvegardes dans `backups/`, les résultats locaux, les environnements Python et les builds sont ignorés par Git. **Un push ne les transfère pas** : les conserver séparément. Les calibrations déjà suivies restent dans le dépôt.
 
+Sur la branche `RL`, la référence Puppy peut être évaluée en simulation après récupération de son dépôt :
+
+```bash
+git clone https://github.com/Chortine/Puppy-Locomotion.git references/Puppy-Locomotion
+git -C references/Puppy-Locomotion checkout b3e29f9c47a7b2949a85f15db8ae89cb71c40731
+python -m training.evaluate_puppy_reference \
+  --repo references/Puppy-Locomotion \
+  --model references/Puppy-Locomotion/real_deployment/model/model_4000.pt
+```
+
+Ce test utilise MuJoCo ; il ne commande pas le robot. Le firmware de télémétrie et les contrôleurs réels de la branche `RL` sont expérimentaux et distincts du firmware constructeur.
+
 Tests principaux :
 
 ```bash
