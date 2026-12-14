@@ -26,6 +26,7 @@ dist/
 /log/
 /logs/
 /runs/
+/recordings/
 *.log
 
 # Secrets et sauvegardes
