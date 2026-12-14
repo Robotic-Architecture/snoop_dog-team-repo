@@ -49,7 +49,7 @@ Une fenêtre de commande s’ouvre avec Gazebo et RViz. Clique dedans, puis main
 
 L’arène mesure **2,00 m × 1,47 m**, conformément au schéma de référence. Elle contient les douze ArUco numérotés et le parcours de 1,28 m × 0,70 m du schéma de référence ; le robot possède une caméra frontale simulée. Les positions des marqueurs reprennent les coordonnées du schéma, dont l’origine est le coin inférieur gauche ; le repère Gazebo est centré sur l’arène. Le dictionnaire 4×4 et la hauteur des marqueurs restent à confirmer sur la piste réelle. La physique est provisoire. Le modèle articulé et sa marche sont des approximations : les paramètres des servos, de la caméra et des contacts ne sont pas encore identifiés sur le robot. La commande simulée prend en charge l’avance, le recul et la rotation ; elle ne reproduit pas encore les déplacements latéraux.
 
-Dans RViz, la carte statique suit le schéma : origine au coin inférieur gauche, X vers la droite et Y vers le haut. Les ArUco sont affichés à leurs positions prévues. La localisation du robot dans la carte et leur détection restent à implémenter.
+Dans RViz, la carte statique suit le schéma : origine au coin inférieur gauche, X vers la droite et Y vers le haut. Les ArUco sont affichés à leurs positions prévues. En simulation, la caméra détecte les ArUco et publie la pose estimée sur `/snoopdog/localization/aruco_pose` ; la chaîne TF `map → snoop/odom → snoop/base_link` place le robot dans la carte. Cette estimation n’est pas encore déployée sur le robot réel.
 
 Pour commander l’avance en simulation depuis un autre terminal configuré ROS 2 :
 

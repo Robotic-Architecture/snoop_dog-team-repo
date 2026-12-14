@@ -28,10 +28,9 @@ def start(context):
         '/snoop/camera/image@sensor_msgs/msg/Image[gz.msgs.Image',
         '/snoop/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
         '/model/snoop/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
-        '/model/snoop/tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V',
         '/world/snoop_arena/model/snoop/joint_state@sensor_msgs/msg/JointState[gz.msgs.Model',
         '/snoop/motor_targets@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
-        '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],remappings=[('/model/snoop/tf','/tf'),
+        '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],remappings=[
         ('/world/snoop_arena/model/snoop/joint_state',prefix+'/gazebo_joint_states'),
         ('/snoop/motor_targets',prefix+'/motor_targets'),
         ('/snoop/camera/image',prefix+('/camera/front/image_raw' if canonical else '/camera/image')),
@@ -46,9 +45,13 @@ def start(context):
     rviz=Node(package='rviz2',executable='rviz2',arguments=['-d',str(share/'config/arena.rviz')],
               parameters=[{'use_sim_time':True}],condition=IfCondition(LaunchConfiguration('rviz')))
     arena=Node(package='snoop_bringup',executable='arena_markers',output='screen',parameters=[{'use_sim_time':True}])
+    localization=Node(package='snoop_bringup',executable='tag_localization',namespace=namespace,
+        remappings=[('camera/front/image_raw',prefix+('/camera/front/image_raw' if canonical else '/camera/image')),
+                    ('camera/front/camera_info',prefix+('/camera/front/camera_info' if canonical else '/camera/camera_info'))],
+        parameters=[{'use_sim_time':True, 'tag_size_m':.08}])
     root=project_environment()['PYTHONPATH'].split(os.pathsep)[0]
     resource_path=os.pathsep.join(filter(None, (root, os.environ.get('GZ_SIM_RESOURCE_PATH', ''))))
-    return [SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', resource_path),gazebo,bridge,publisher,joints,arena,rviz]
+    return [SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', resource_path),gazebo,bridge,publisher,joints,arena,localization,rviz]
 
 
 def generate_launch_description():
