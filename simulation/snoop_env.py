@@ -33,7 +33,7 @@ class SnoopEnv(gym.Env):
                  servo_path=ROOT/'calibration/servos.yaml', imu_path=ROOT/'calibration/imu.yaml',
                  sensor_noise=False, sensor_timing=False, servo_envelope=False, walk_reward='legacy',
                  imu_average=False, timing_profile='legacy', workspace_guard=False,
-                 randomization_probability=1., max_step_ticks=None):
+                 randomization_probability=1., max_step_ticks=None, action_delay_ms=0., action_delay_jitter_ms=0.):
         if task not in TASKS:
             raise ValueError(f'task must be one of {TASKS}')
         if not isinstance(horizon, int) or horizon <= 0:
@@ -68,6 +68,16 @@ class SnoopEnv(gym.Env):
         self.observation_space = spaces.Box(-np.inf, np.inf, shape=(45,), dtype=np.float32)
         self.action_space = spaces.Box(-1., 1., shape=(12,), dtype=np.float32)
         self.frame_skip = 25
+        period_ms = self.frame_skip*self.model.opt.timestep*1000.
+        if (not np.isfinite(action_delay_ms) or not np.isfinite(action_delay_jitter_ms) or
+                action_delay_jitter_ms < 0 or action_delay_ms-action_delay_jitter_ms < 0 or
+                action_delay_ms+action_delay_jitter_ms >= period_ms-self.model.opt.timestep*500.):
+            raise ValueError('action delay must be nonnegative and shorter than one control period')
+        self.action_delay_ms = float(action_delay_ms)
+        self.action_delay_jitter_ms = float(action_delay_jitter_ms)
+        self.action_delay_substeps = int(round(self.action_delay_ms/(self.model.opt.timestep*1000.)))
+        if self.action_delay_substeps >= self.frame_skip:
+            raise ValueError('rounded action delay must be shorter than one control period')
         self.history_steps=int(np.ceil((self.imu_offset_us-int(self.servo_offsets_us.min())) /
                                        (self.model.opt.timestep*1e6)))
         if not 1<=self.history_steps<=self.frame_skip:
@@ -198,6 +208,10 @@ class SnoopEnv(gym.Env):
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
+        delay = self.action_delay_ms
+        if self.action_delay_jitter_ms:
+            delay += self.np_random.uniform(-self.action_delay_jitter_ms,self.action_delay_jitter_ms)
+        self.action_delay_substeps = int(round(delay/(self.model.opt.timestep*1000.)))
         params = self._randomize()
         self._stall_torque=np.max(np.abs(self.model.actuator_forcerange),axis=1).copy()
         mujoco.mj_resetData(self.model, self.data)
@@ -262,7 +276,7 @@ class SnoopEnv(gym.Env):
             self.sample_seq+=1
         if obs is None:raise FloatingPointError('simulated estimator warmup failed')
         self.last_observation=obs.copy()
-        return obs, {'randomization': params, 'sensor_noise':self.sensor_noise,
+        return obs, {'randomization': params, 'action_delay_ms':self.action_delay_substeps*self.model.opt.timestep*1000., 'sensor_noise':self.sensor_noise,
                      'sensor_timing':self.sensor_timing,'timing_profile':self.timing_profile,'servo_envelope':self.servo_envelope,
                      'imu_average':self.imu_average,'workspace_guard':self.workspace_guard,
                      'walk_reward':self.walk_reward,
@@ -290,7 +304,8 @@ class SnoopEnv(gym.Env):
             projected,workspace_clipped=project_path(start,goal,np.asarray(self.calibration.zero))
             applied_ticks=signs*(np.asarray(projected)-np.asarray(NOMINAL))
         applied = applied_ticks*self.tick
-        self.data.ctrl[:] = applied
+        previous_control = self.data.ctrl.copy()
+        self.data.ctrl[:] = previous_control if self.action_delay_substeps else applied
         previous = self.previous_action.copy()
         self.previous_action = applied/self.action_scale
         self.data.xfrc_applied[:] = 0
@@ -300,11 +315,13 @@ class SnoopEnv(gym.Env):
         self._position_history=None
         history=[]
         imu_acc_sum=np.zeros(3);imu_gyro_sum=np.zeros(3)
-        if self.task == 'jump' or self.servo_envelope or self.imu_average:
+        if self.task == 'jump' or self.servo_envelope or self.imu_average or self.action_delay_substeps:
             # Inspect each physics substep so brief flight is not hidden by
             # the 50 ms control period. Height is measured from the initial
             # nominal base height, not from an unverified physical dimension.
             for substep in range(self.frame_skip):
+                if substep == self.action_delay_substeps:
+                    self.data.ctrl[:] = applied
                 if self.sensor_timing and substep >= self.frame_skip-self.history_steps:
                     history.append(self.data.qpos[self.qaddr].copy())
                 if self.servo_envelope:

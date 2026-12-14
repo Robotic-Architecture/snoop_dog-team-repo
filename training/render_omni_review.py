@@ -34,6 +34,8 @@ def main():
               timing_profile=cfg.get('timing_profile','legacy'),
               workspace_guard=cfg.get('workspace_guard',False),
               max_step_ticks=cfg.get('max_step_ticks'),
+              action_delay_ms=cfg.get('action_delay_ms',0.),
+              action_delay_jitter_ms=cfg.get('action_delay_jitter_ms',0.),
               imu_average=cfg.get('imu_average',False),walk_reward=cfg.get('walk_reward','tracking_v2'),**(inputs or {})),stage='omni')
         renderer=None
         try:

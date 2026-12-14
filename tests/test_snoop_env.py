@@ -271,3 +271,34 @@ class SnoopEnvTests(unittest.TestCase):
                 self.assertFalse(info['is_success'])
             self.assertEqual(info['trot_transitions'],0)
         finally:env.close()
+def test_optional_action_delay_applies_old_target_before_new_target():
+    import numpy as np
+    from simulation.snoop_env import SnoopEnv
+
+    movements = []
+    for delay in (0., 40.):
+        env = SnoopEnv(task='trot', action_delay_ms=delay)
+        try:
+            env.reset(seed=1)
+            before = env.data.qpos[env.qaddr].copy()
+            action = np.zeros(12)
+            action[0] = .5
+            env.step(action)
+            movements.append(abs(float(env.data.qpos[env.qaddr][0]-before[0])))
+            assert env.data.ctrl[0] > 0
+        finally:
+            env.close()
+    assert movements[1] < movements[0]*.5
+
+
+def test_action_delay_jitter_is_seeded_and_bounded():
+    from simulation.snoop_env import SnoopEnv
+
+    env = SnoopEnv(task='trot', action_delay_ms=38., action_delay_jitter_ms=4.)
+    try:
+        _, first = env.reset(seed=42)
+        _, repeated = env.reset(seed=42)
+        assert first['action_delay_ms'] == repeated['action_delay_ms']
+        assert 34 <= first['action_delay_ms'] <= 42
+    finally:
+        env.close()

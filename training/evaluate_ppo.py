@@ -23,12 +23,12 @@ def saturated_motor_count(forces, force_ranges):
 
 
 def evaluate(model, task, episodes=5, seed=1000, horizon=500, render=False, inputs=None,
-             sensor_noise=False, sensor_timing=False, servo_envelope=False,walk_reward='legacy',controller='direct',command_stage='forward',imu_average=False,timing_profile='legacy',workspace_guard=False,max_step_ticks=None):
+             sensor_noise=False, sensor_timing=False, servo_envelope=False,walk_reward='legacy',controller='direct',command_stage='forward',imu_average=False,timing_profile='legacy',workspace_guard=False,max_step_ticks=None,action_delay_ms=0.,action_delay_jitter_ms=0.):
     if episodes < 1:
         raise ValueError('episodes must be positive')
     if task=='trot' and walk_reward=='legacy':walk_reward='tracking_v2'
     env=SnoopEnv(task=task, horizon=horizon, sensor_noise=sensor_noise,
-                 sensor_timing=sensor_timing,servo_envelope=servo_envelope,walk_reward=walk_reward,imu_average=imu_average,timing_profile=timing_profile,workspace_guard=workspace_guard,max_step_ticks=max_step_ticks, **(inputs or {}))
+                 sensor_timing=sensor_timing,servo_envelope=servo_envelope,walk_reward=walk_reward,imu_average=imu_average,timing_profile=timing_profile,workspace_guard=workspace_guard,max_step_ticks=max_step_ticks,action_delay_ms=action_delay_ms,action_delay_jitter_ms=action_delay_jitter_ms, **(inputs or {}))
     if controller=='trot-residual':env=TrotResidual(env)
     elif controller=='trot-straight':env=TrotResidualStraight(env)
     elif controller=='trot-omni':env=TrotOmni(env,stage=command_stage)
@@ -156,7 +156,8 @@ def main():
                     walk_reward=walk_reward,controller=prior.get('controller','direct'),
                     command_stage=prior.get('command_stage','forward'),imu_average=prior.get('imu_average',False),
                     timing_profile=prior.get('timing_profile','legacy'),workspace_guard=prior.get('workspace_guard',False),
-                    max_step_ticks=prior.get('max_step_ticks'))
+                    max_step_ticks=prior.get('max_step_ticks'),action_delay_ms=prior.get('action_delay_ms',0.),
+                    action_delay_jitter_ms=prior.get('action_delay_jitter_ms',0.))
     report['checkpoint']=str(args.checkpoint.resolve())
     report['input_snapshot_used']=inputs is not None
     report['changed_runtime_code']=changed

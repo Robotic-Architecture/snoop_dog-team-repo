@@ -103,6 +103,8 @@ def main():
     p.add_argument('--workspace-guard',action=argparse.BooleanOptionalAction,default=None,
                    help='project simulated targets onto the provisional planar recovery envelope')
     p.add_argument('--max-step-ticks',type=int,default=None,help='limit simulated target change per control step')
+    p.add_argument('--action-delay-ms',type=float,default=None,help='simulate observation-to-target latency within each 50 ms control period')
+    p.add_argument('--action-delay-jitter-ms',type=float,default=None,help='sample latency within this plus/minus range at each episode reset')
     p.add_argument('--randomize',action=argparse.BooleanOptionalAction,default=None,help='randomize provisional physical parameters')
     p.add_argument('--randomization-probability',type=float,default=None,
                    help='fraction of randomized episodes when randomization is enabled')
@@ -121,6 +123,10 @@ def main():
         p.error('randomization-probability must be in [0, 1]')
     if args.max_step_ticks is not None and args.max_step_ticks<1:
         p.error('max-step-ticks must be positive')
+    if args.action_delay_ms is not None and not 0 <= args.action_delay_ms < 49:
+        p.error('action-delay-ms must be in [0, 49)')
+    if args.action_delay_jitter_ms is not None and args.action_delay_jitter_ms < 0:
+        p.error('action-delay-jitter-ms must be nonnegative')
     if args.resume and args.initialize_from:p.error('choose --resume or --initialize-from')
     if args.initialize_from and not args.initialize_from.is_file():p.error('initialization checkpoint not found')
     if args.device == 'cuda' and not torch.cuda.is_available():
@@ -167,6 +173,10 @@ def main():
     cfg['randomization_probability']=(args.randomization_probability if args.randomization_probability is not None
                                        else prior.get('randomization_probability',1.))
     cfg['max_step_ticks']=args.max_step_ticks if args.max_step_ticks is not None else prior.get('max_step_ticks')
+    cfg['action_delay_ms']=args.action_delay_ms if args.action_delay_ms is not None else prior.get('action_delay_ms',0.)
+    cfg['action_delay_jitter_ms']=args.action_delay_jitter_ms if args.action_delay_jitter_ms is not None else prior.get('action_delay_jitter_ms',0.)
+    if cfg['action_delay_ms']-cfg['action_delay_jitter_ms'] < 0 or cfg['action_delay_ms']+cfg['action_delay_jitter_ms'] >= 49:
+        p.error('delay plus/minus jitter must stay within [0, 49) ms')
     cfg['imu_average']=bool(args.imu_average if args.imu_average is not None else
                             prior.get('imu_average',cfg['controller']=='trot-omni-v3'))
     cfg['resume_checkpoint'] = str(args.resume.resolve()) if args.resume else None
@@ -185,6 +195,8 @@ def main():
                                                timing_profile=cfg['timing_profile'],
                                                workspace_guard=cfg['workspace_guard'],
                                                max_step_ticks=cfg['max_step_ticks'],
+                                               action_delay_ms=cfg['action_delay_ms'],
+                                               action_delay_jitter_ms=cfg['action_delay_jitter_ms'],
                                                servo_envelope=cfg['servo_envelope'],walk_reward=cfg['walk_reward'],
                                                imu_average=cfg['imu_average'],**inputs)
         if cfg['controller']=='trot-residual':instance=TrotResidual(instance)

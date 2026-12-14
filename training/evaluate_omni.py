@@ -59,6 +59,8 @@ def run(checkpoint, names, steps=160, seed=1000, reference=False, randomize=Fals
                                timing_profile=timing_profile or prior.get('timing_profile','legacy'),
                                workspace_guard=prior.get('workspace_guard',False) if workspace_guard is None else workspace_guard,
                                max_step_ticks=max_step_ticks if max_step_ticks is not None else prior.get('max_step_ticks'),
+                               action_delay_ms=prior.get('action_delay_ms',0.),
+                               action_delay_jitter_ms=prior.get('action_delay_jitter_ms',0.),
                                walk_reward=prior.get('walk_reward','tracking_v2'),
                                imu_average=prior.get('imu_average',False),**(inputs or {})),stage='omni')
         viewer=None
