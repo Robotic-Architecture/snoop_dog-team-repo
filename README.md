@@ -45,7 +45,15 @@ ros2 launch snoopdog_bringup snoopdog.launch.py \
   backend:=gazebo gazebo_gui:=true rviz:=true
 ```
 
-L’arène mesure environ **2,06 m × 1,49 m**. Elle contient douze ArUco distincts et le robot possède une caméra frontale simulée. La physique est provisoire. Pour lancer le parcours rectangulaire temporisé en simulation, ajouter `mission:=open_loop` à la commande.
+L’arène mesure **2,00 m × 1,47 m**, conformément au schéma de référence. Elle contient les douze ArUco numérotés et le parcours de 1,28 m × 0,70 m du schéma de référence ; le robot possède une caméra frontale simulée. Les positions des marqueurs reprennent les coordonnées du schéma, dont l’origine est le coin inférieur gauche ; le repère Gazebo est centré sur l’arène. Le dictionnaire 4×4 et la hauteur des marqueurs restent à confirmer sur la piste réelle. La physique est provisoire. Le modèle articulé et sa marche sont des approximations : les paramètres des servos, de la caméra et des contacts ne sont pas encore identifiés sur le robot. La commande simulée prend en charge l’avance, le recul et la rotation ; elle ne reproduit pas encore les déplacements latéraux.
+
+Pour commander l’avance en simulation depuis un autre terminal configuré ROS 2 :
+
+```bash
+ros2 topic pub --rate 10 /snoopdog/cmd_vel/manual geometry_msgs/msg/Twist "{linear: {x: 0.1}}"
+```
+
+Arrêter la publication avec `Ctrl+C` : le contrôleur simulé arrête la marche après expiration de la commande. Pour lancer une mission rectangulaire temporisée, ajouter `mission:=open_loop side_length:=1.28 side_width:=0.70` à la commande de lancement. Cette mission fonctionne en boucle ouverte et ne suit pas encore la ligne ni les ArUco.
 
 ## Robot réel
 

@@ -1,8 +1,9 @@
 <robot name="snoop_provisional">
   <link name="base_link">
     <visual>
+      <origin xyz="0 0 -0.024" />
       <geometry>
-        <box size=".13 .07 .036" />
+        <mesh filename="package://snoop_description/meshes/wavego_base_link.STL" />
       </geometry>
     </visual>
   </link>

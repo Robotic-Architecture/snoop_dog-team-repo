@@ -11,4 +11,5 @@ setup(name=package_name, version='0.0.1', packages=[package_name],
       description='Simulation-only Snoop state bridge',license='MIT',
       entry_points={'console_scripts':['state_bridge = snoop_bringup.state_bridge:main',
                                        'arena_joint_states = snoop_bringup.arena_joint_states:main',
-                                       'quadruped_controller = snoop_bringup.quadruped_controller:main']})
+                                       'quadruped_controller = snoop_bringup.quadruped_controller:main',
+                                       'arena_markers = snoop_bringup.arena_markers:main']})

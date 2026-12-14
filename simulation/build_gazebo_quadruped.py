@@ -83,7 +83,7 @@ def build():
             # Local classic-WAVEGO body mesh is a visual approximation only.
             ref=ROOT/'assets/meshes/wavego_base_link.STL'
             visual=child(link,'visual',name='classic_wavego_body');child(visual,'pose','0 0 -.024 0 0 0')
-            mesh=child(child(visual,'geometry'),'mesh');child(mesh,'uri',ref.as_uri())
+            mesh=child(child(visual,'geometry'),'mesh');child(mesh,'uri','file://assets/meshes/'+ref.name)
             material=child(visual,'material');child(material,'ambient','.4 .43 .48 1');child(material,'diffuse','.6 .64 .7 1')
         if bid!=base_id:
             jid=source.body_jntadr[bid]

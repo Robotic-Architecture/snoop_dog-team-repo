@@ -1,8 +1,9 @@
 """Gazebo arena with a simulated front camera; no hardware connection."""
+import os
 from pathlib import Path
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, SetEnvironmentVariable
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
@@ -44,7 +45,10 @@ def start(context):
                 remappings=remappings,parameters=[{'use_sim_time':True}],additional_env=project_environment())
     rviz=Node(package='rviz2',executable='rviz2',arguments=['-d',str(share/'config/arena.rviz')],
               parameters=[{'use_sim_time':True}],condition=IfCondition(LaunchConfiguration('rviz')))
-    return [gazebo,bridge,publisher,joints,rviz]
+    arena=Node(package='snoop_bringup',executable='arena_markers',output='screen',parameters=[{'use_sim_time':True}])
+    root=project_environment()['PYTHONPATH'].split(os.pathsep)[0]
+    resource_path=os.pathsep.join(filter(None, (root, os.environ.get('GZ_SIM_RESOURCE_PATH', ''))))
+    return [SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', resource_path),gazebo,bridge,publisher,joints,arena,rviz]
 
 
 def generate_launch_description():

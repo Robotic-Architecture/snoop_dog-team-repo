@@ -65,26 +65,37 @@ def build():
     light=child(world,'light',name='sun',type='directional');child(light,'pose','0 0 2 0 0 0')
     child(light,'diffuse','.9 .9 .9 1');child(light,'direction','-.3 .2 -1')
     arena=child(world,'model',name='arena');child(arena,'static','true');link=child(arena,'link',name='structure')
-    # Interior dimensions measured on the physical arena; walls are 2 cm thick.
-    box(link,'floor',(0,0,-.01),(0,0,0),(2.10,1.53,.02),'.65 .65 .65 1')
-    box(link,'floor_collision',(0,0,-.01),(0,0,0),(2.10,1.53,.02),'',True)
-    walls=[('east',(1.04,0,.15),(.02,1.53,.30)),('west',(-1.04,0,.15),(.02,1.53,.30)),
-           ('north',(0,.755,.15),(2.06,.02,.30)),('south',(0,-.755,.15),(2.06,.02,.30))]
+    # Interior dimensions from the reference diagram; walls are 2 cm thick.
+    box(link,'floor',(0,0,-.01),(0,0,0),(2.04,1.51,.02),'.65 .65 .65 1')
+    box(link,'floor_collision',(0,0,-.01),(0,0,0),(2.04,1.51,.02),'',True)
+    walls=[('east',(1.01,0,.15),(.02,1.51,.30)),('west',(-1.01,0,.15),(.02,1.51,.30)),
+           ('north',(0,.745,.15),(2.00,.02,.30)),('south',(0,-.745,.15),(2.00,.02,.30))]
     for name,position,size in walls:
         box(link,name,position,(0,0,0),size,'.82 .85 .88 1')
         box(link,name+'_collision',position,(0,0,0),size,'',True)
     # White surround plus the real 4x4 dictionary's 6x6 black-cell pattern.
     dictionary=cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
-    # center, horizontal basis pointing right in the observer's image.
-    # Two markers per short wall, four per long wall. IDs are unique around
-    # the arena and positions are evenly spaced within the wall length.
+    # Diagram coordinates are measured from the southwest inside corner.
+    # Diagram is 2.00 x 1.47 m; Gazebo uses a centered origin.
     marker_walls = [
-        *((((1.029, y, .15), (0, -1, 0))) for y in (.25, -.25)),
-        *((((-1.029, y, .15), (0, 1, 0))) for y in (-.25, .25)),
-        *((((x, .744, .15), (1, 0, 0))) for x in (-.6, -.2, .2, .6)),
-        *((((x, -.744, .15), (-1, 0, 0))) for x in (.6, .2, -.2, -.6)),
+        *((i, (x - 1.00, -.734, .15), (-1, 0, 0))
+          for i, x in enumerate((.40, .80, 1.20, 1.60), start=1)),
+        (5, (.999, -.735 + .49, .15), (0, -1, 0)),
+        (6, (.999, -.735 + .98, .15), (0, -1, 0)),
+        *((i, (x - 1.00, .734, .15), (1, 0, 0))
+          for i, x in zip((7, 8, 9, 10), (1.60, 1.20, .80, .40))),
+        (11, (-.999, -.735 + .98, .15), (0, 1, 0)),
+        (12, (-.999, -.735 + .49, .15), (0, 1, 0)),
     ]
-    for index,(center,right) in enumerate(marker_walls):
+    # The 1.28 x 0.70 m course shown in the reference diagram.
+    for name, position, size in (
+        ('south', (0, -.35, .001), (1.28, .01, .001)),
+        ('north', (0, .35, .001), (1.28, .01, .001)),
+        ('west', (-.64, 0, .001), (.01, .70, .001)),
+        ('east', (.64, 0, .001), (.01, .70, .001)),
+    ):
+        box(link, 'course_'+name, position, (0, 0, 0), size, '.85 .05 .05 1')
+    for index,center,right in marker_walls:
         center=np.asarray(center);right=np.asarray(right);normal=np.array([right[1],-right[0],0.])
         # All cells are boxes rather than external textures, so Gazebo camera
         # rendering needs no material script or network resource.
@@ -111,7 +122,7 @@ def build():
     if not reference.exists(): raise FileNotFoundError(f'local WAVEGO reference mesh missing: {reference}')
     geom=child(base,'visual',name='wavego_classic_reference')
     child(geom,'pose','-.10715588 -.06883114 -.15301199 0 0 0')
-    mesh=child(child(geom,'geometry'),'mesh');child(mesh,'uri',reference.as_uri());child(mesh,'scale','.001 .001 .001')
+    mesh=child(child(geom,'geometry'),'mesh');child(mesh,'uri','file://assets/meshes/'+reference.name);child(mesh,'scale','.001 .001 .001')
     material=child(geom,'material');child(material,'ambient','.32 .36 .4 1');child(material,'diffuse','.55 .59 .64 1')
     for name,x in [('front_caster',.055),('rear_caster',-.055)]:
         c=child(base,'collision',name=name);child(c,'pose',f'{x} 0 -.094 0 0 0')

@@ -11,6 +11,12 @@ Visualization Manager:
       Enabled: true
       Cell Size: 0.1
       Plane Cell Count: 20
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Arène et ArUco
+      Enabled: true
+      Marker Topic:
+        Value: /snoop/arena
+        Durability Policy: Transient Local
     - Class: rviz_default_plugins/RobotModel
       Name: Snoop
       Enabled: true
