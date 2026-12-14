@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Launch the real ROS bridge on the Pi. No motion is commanded at startup.
+set -euo pipefail
+workspace="${HOME}/snoopdog-ros2"
+app="${HOME}/wavego_pro/ugv_rpi/app.py"
+app_python="${HOME}/wavego_pro/ugv_rpi/ugv-env/bin/python"
+marker="${workspace}/pi/restore-constructor-app"
+if sudo docker inspect snoopdog-robot >/dev/null 2>&1; then
+    if [ "$(sudo docker inspect -f '{{.State.Running}}' snoopdog-robot)" = true ]; then
+        echo 'snoopdog-robot est déjà lancé.'
+        exit 0
+    fi
+    sudo docker rm snoopdog-robot >/dev/null
+fi
+pid=$(pgrep -f -x "${app_python} ${app}" || true)
+if [ -n "$pid" ]; then
+    touch "$marker"
+    kill -TERM "$pid"
+    for _ in {1..30}; do kill -0 "$pid" 2>/dev/null || break; sleep .1; done
+fi
+if sudo fuser /dev/ttyAMA0 >/dev/null 2>&1; then
+    echo 'Le port /dev/ttyAMA0 est encore utilisé ; ROS ne démarre pas.' >&2
+    exit 1
+fi
+case " $* " in
+    *' mission:=line_preview '*|*' mission:=line_follow '*)
+        camera_script="${workspace}/pi/camera_stream.py"
+        camera_pid=$(pgrep -f -x "${app_python} ${camera_script}" || true)
+        if [ -z "$camera_pid" ]; then
+            nohup "$app_python" "$camera_script" > "${workspace}/pi/camera.log" 2>&1 < /dev/null &
+            camera_pid=$!
+        fi
+        printf '%s\n' "$camera_pid" > "${workspace}/pi/camera.pid"
+        ;;
+esac
+if ! sudo docker run -d --name snoopdog-robot --network host --device /dev/ttyAMA0 \
+    -e ROS_DOMAIN_ID=42 -e ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET -e ROS_LOCALHOST_ONLY=0 \
+    -v "$workspace:/workspace" -w /workspace snoopdog-ros:jazzy \
+    bash -c 'source /opt/ros/jazzy/setup.bash && source /workspace/install/setup.bash && exec ros2 launch snoopdog_bringup snoopdog.launch.py backend:=real hardware_enabled:=true rviz:=false "$@"' -- "$@"; then
+    echo 'Échec du lancement ; utiliser snoopdog-stop pour restaurer l’application constructeur.' >&2
+    exit 1
+fi
+for _ in {1..50}; do
+    if sudo docker logs snoopdog-robot 2>&1 | grep -q 'Stock serial driver enabled'; then
+        case " $* " in
+            *' mission:=replay '*|*' mission:=open_loop '*|*' mission:=line_follow '*) echo 'ROS démarré : la mission démarre automatiquement.' ;;
+            *' mission:=line_preview '*) echo 'Aperçu de la ligne démarré, sans commande de mouvement.' ;;
+            *) echo 'ROS démarré ; aucune marche lancée automatiquement.' ;;
+        esac
+        exit 0
+    fi
+    if [ "$(sudo docker inspect -f '{{.State.Running}}' snoopdog-robot 2>/dev/null || true)" != true ]; then
+        break
+    fi
+    sleep .2
+done
+echo 'Le pilote série ne démarre pas ; consulter sudo docker logs snoopdog-robot.' >&2
+exit 1

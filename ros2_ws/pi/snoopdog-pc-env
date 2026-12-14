@@ -1,0 +1,8 @@
+# Source this file in a bash terminal on the Ubuntu PC.
+source /home/adembch/venvs/robotics/bin/activate
+source /opt/ros/jazzy/setup.bash
+unset ROS_LOCALHOST_ONLY ROS_LOCAL_HOST_ONLY
+export ROS_DOMAIN_ID=42
+export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET
+# Ethernet and the robot's Snoop access point, respectively.
+export ROS_STATIC_PEERS='10.42.0.225;192.168.50.5'

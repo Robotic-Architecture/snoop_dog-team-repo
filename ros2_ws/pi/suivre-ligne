@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Launch the visual line follower; Ctrl+C stops it and restores stock app.
+set -euo pipefail
+pi="${SNOOPDOG_PI:-10.42.0.225}"
+if [[ ! "$pi" =~ ^[a-zA-Z0-9._-]+$ ]]; then echo 'Adresse SNOOPDOG_PI invalide.' >&2; exit 1; fi
+viewer_pid=''
+cleanup() {
+    if [ -n "$viewer_pid" ]; then kill "$viewer_pid" 2>/dev/null || true; fi
+    echo 'Arrêt de la mission…'
+    if ! ssh -o BatchMode=yes -o ConnectTimeout=3 "ws@$pi" '~/snoopdog-ros2/pi/snoopdog-stop'; then
+        echo 'ÉCHEC : ordre d’arrêt non confirmé sur la Pi. Couper l’alimentation si le robot bouge.' >&2
+    fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+echo 'Le robot peut commencer à bouger dès que la ligne est détectée.'
+ssh -o BatchMode=yes "ws@$pi" '~/snoopdog-ros2/pi/snoopdog-stop && ~/snoopdog-ros2/pi/snoopdog-start mission:=line_follow'
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$repo"
+set +u
+source ros2_ws/pi/snoopdog-pc-env
+source ros2_ws/install/setup.bash
+set -u
+ros2 run snoopdog_teleop line_viewer &
+viewer_pid=$!
+echo 'Suivi actif — la fenêtre montre la caméra et la commande. Ctrl+C pour arrêter.'
+while true; do sleep 1; done

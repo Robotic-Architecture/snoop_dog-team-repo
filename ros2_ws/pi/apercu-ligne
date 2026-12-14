@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$repo"
+pi="${SNOOPDOG_PI:-10.42.0.225}"
+if [[ ! "$pi" =~ ^[a-zA-Z0-9._-]+$ ]]; then echo 'Adresse SNOOPDOG_PI invalide.' >&2; exit 1; fi
+ssh -o BatchMode=yes "ws@$pi" '~/snoopdog-ros2/pi/snoopdog-stop && ~/snoopdog-ros2/pi/snoopdog-start mission:=line_preview'
+set +u
+source ros2_ws/pi/snoopdog-pc-env
+source ros2_ws/install/setup.bash
+set -u
+ros2 run snoopdog_teleop line_viewer

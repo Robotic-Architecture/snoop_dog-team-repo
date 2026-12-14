@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$repo"
+if [ "$#" -gt 1 ]; then echo "Usage : $0 [enregistrement.json]" >&2; exit 2; fi
+file="${1:-$(find recordings -maxdepth 1 -type f -name 'parcours_*.json' -print 2>/dev/null | sort | tail -1)}"
+if [ -z "$file" ] || [ ! -f "$file" ]; then echo 'Aucun enregistrement trouvé.' >&2; exit 1; fi
+pi="${SNOOPDOG_PI:-10.42.0.225}"
+if [[ ! "$pi" =~ ^[a-zA-Z0-9._-]+$ ]]; then echo 'Adresse SNOOPDOG_PI invalide.' >&2; exit 1; fi
+name="rejeu_$(date +%Y%m%d_%H%M%S_%N).json"
+ssh -o BatchMode=yes "ws@$pi" 'mkdir -p ~/snoopdog-ros2/recordings'
+scp -q -- "$file" "ws@$pi:snoopdog-ros2/recordings/$name"
+echo 'La mission démarre automatiquement après 3 secondes sur la Pi.'
+ssh -o BatchMode=yes "ws@$pi" "~/snoopdog-ros2/pi/snoopdog-stop && ~/snoopdog-ros2/pi/snoopdog-start mission:=replay sequence_file:=/workspace/recordings/$name"

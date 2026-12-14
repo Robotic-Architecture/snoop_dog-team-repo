@@ -1,0 +1,3 @@
+from setuptools import setup
+name='snoopdog_navigation'
+setup(name=name, version='0.1.0', packages=[name], data_files=[('share/ament_index/resource_index/packages',['resource/'+name]),('share/'+name,['package.xml']),('share/'+name+'/config',['config/default.yaml'])], install_requires=['setuptools'], zip_safe=True, maintainer='SnoopDog team', maintainer_email='maintainer@example.invalid', description='SnoopDog navigation and open-loop square mission', license='MIT', entry_points={'console_scripts':['path_follower = snoopdog_navigation.path_follower:main', 'open_loop_controller = snoopdog_navigation.open_loop_controller:main', 'square_observer = snoopdog_navigation.square_observer:main']})

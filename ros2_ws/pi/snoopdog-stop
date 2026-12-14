@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Stop the ROS bridge and restore the constructor application if it was running.
+set -euo pipefail
+workspace="${HOME}/snoopdog-ros2"
+app_dir="${HOME}/wavego_pro/ugv_rpi"
+marker="${workspace}/pi/restore-constructor-app"
+# Stop the producer before tearing down the serial-owning container.
+if sudo docker inspect -f '{{.State.Running}}' snoopdog-robot 2>/dev/null | grep -qx true; then
+    sudo docker exec snoopdog-robot pkill -INT -f '^/usr/bin/python3 /workspace/install/snoopdog_perception/lib/snoopdog_perception/line_follower ' 2>/dev/null || true
+    sudo docker exec snoopdog-robot pkill -INT -f '^/usr/bin/python3 /workspace/install/snoopdog_navigation/lib/snoopdog_navigation/open_loop_controller ' 2>/dev/null || true
+fi
+if sudo docker inspect snoopdog-robot >/dev/null 2>&1; then
+    sudo docker stop -t 3 snoopdog-robot >/dev/null
+    sudo docker rm -f snoopdog-robot >/dev/null
+fi
+if [ -f "${workspace}/pi/camera.pid" ]; then
+    camera_pid=$(cat "${workspace}/pi/camera.pid")
+    if [[ "$camera_pid" =~ ^[0-9]+$ ]] && [ -r "/proc/${camera_pid}/cmdline" ] && tr '\0' ' ' < "/proc/${camera_pid}/cmdline" | grep -Fq "${workspace}/pi/camera_stream.py"; then
+        kill -TERM "$camera_pid" 2>/dev/null || true
+        for _ in {1..30}; do kill -0 "$camera_pid" 2>/dev/null || break; sleep .1; done
+    fi
+    rm -f "${workspace}/pi/camera.pid"
+fi
+# The stock application also owns this UART. Suspend it before opening the
+# port; after the explicit stop command it may be restored as before.
+app_pid=$(pgrep -f -x "${app_dir}/ugv-env/bin/python ${app_dir}/app.py" || true)
+if [ -n "$app_pid" ]; then
+    touch "$marker"
+    kill -TERM "$app_pid"
+    for _ in {1..30}; do kill -0 "$app_pid" 2>/dev/null || break; sleep .1; done
+fi
+if sudo fuser /dev/ttyAMA0 >/dev/null 2>&1; then
+    echo 'Arrêt non envoyé : le port série est encore utilisé.' >&2
+    exit 1
+fi
+if ! "${app_dir}/ugv-env/bin/python" "${workspace}/pi/stop_serial.py"; then
+    echo 'Échec de l’ordre d’arrêt : vérifier le robot immédiatement.' >&2
+    exit 1
+fi
+if [ -f "$marker" ]; then
+    if ! pgrep -f -x "${app_dir}/ugv-env/bin/python ${app_dir}/app.py" >/dev/null; then
+        XDG_RUNTIME_DIR="/run/user/$(id -u)" nohup "${app_dir}/ugv-env/bin/python" "${app_dir}/app.py" >> "${HOME}/ugv.log" 2>&1 < /dev/null &
+    fi
+    rm -f "$marker"
+    echo 'Application constructeur relancée.'
+fi

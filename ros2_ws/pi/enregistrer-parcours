@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$repo"
+pi="${SNOOPDOG_PI:-10.42.0.225}"
+if [[ ! "$pi" =~ ^[a-zA-Z0-9._-]+$ ]]; then echo 'Adresse SNOOPDOG_PI invalide.' >&2; exit 1; fi
+echo 'Activation de la commande manuelle sur la Raspberry…'
+ssh -o BatchMode=yes "ws@$pi" '~/snoopdog-ros2/pi/snoopdog-stop && ~/snoopdog-ros2/pi/snoopdog-start'
+# ROS setup scripts may read optional variables that are not set.
+set +u
+source ros2_ws/pi/snoopdog-pc-env
+source ros2_ws/install/setup.bash
+set -u
+mkdir -p recordings
+file="recordings/parcours_$(date +%Y%m%d_%H%M%S_%N).json"
+echo "Enregistrement : $file"
+echo 'Fenêtre active : maintiens les flèches ; Entrée termine et sauvegarde.'
+ros2 run snoopdog_teleop keyboard_recorder --output "$file"
+if [ -s "$file" ]; then
+    echo "Pour rejouer ce parcours : ./ros2_ws/pi/rejouer-parcours $file"
+else
+    echo 'Aucun parcours sauvegardé.' >&2
+    exit 1
+fi

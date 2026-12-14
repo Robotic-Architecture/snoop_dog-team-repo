@@ -1,0 +1,3 @@
+from setuptools import setup
+name='snoopdog_hardware'
+setup(name=name, version='0.1.0', packages=[name], data_files=[('share/ament_index/resource_index/packages',['resource/'+name]),('share/'+name,['package.xml']),('share/'+name+'/config',['config/default.yaml'])], install_requires=['setuptools'], zip_safe=True, maintainer='SnoopDog team', maintainer_email='maintainer@example.invalid', description='SnoopDog hardware architecture placeholders', license='MIT', entry_points={'console_scripts':['wavego_driver = snoopdog_hardware.wavego_driver:main', 'camera_front = snoopdog_hardware.camera_front:main', 'camera_turret = snoopdog_hardware.camera_turret:main', 'peripheral_driver = snoopdog_hardware.peripheral_driver:main']})
