@@ -21,8 +21,8 @@ def marker_width(image):
     rgb=raw[:,:image.width*3].reshape(image.height,image.width,3)
     detector=cv2.aruco.ArucoDetector(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50))
     corners,ids,_=detector.detectMarkers(rgb)
-    if ids is None or 0 not in ids: return None
-    points=corners[list(ids.flatten()).index(0)].reshape(4,2)
+    if ids is None: return None
+    points=corners[0].reshape(4,2)
     return float(np.linalg.norm(points[1]-points[0]))
 
 
@@ -54,9 +54,12 @@ def main():
                 rclpy.spin_once(node,timeout_sec=.1)
             assert {'image','odom','joints','sim_time'}<=data.keys(),f'missing topics: {data.keys()}'
             image=data['image'];assert (image.width,image.height,image.encoding)==(640,480,'rgb8')
-            before_width=marker_width(image);assert before_width is not None,'marker 0 not detected'
+            before_width=marker_width(image);assert before_width is not None,'no marker detected'
             assert len(data['joints'].name)==20
-            before=data['odom'].pose.pose.position.x
+            initial=data['odom'].pose.pose
+            before=(initial.position.x, initial.position.y)
+            q=initial.orientation
+            yaw=np.arctan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
             assert data['odom'].pose.pose.position.z>.08,'robot did not stand at rest'
             move=Twist();move.linear.x=.1;start=time.monotonic();sim_start=data['sim_time'];angles=[];heights=[]
             while time.monotonic()-start<35 and data['sim_time']-sim_start<2.0:
@@ -68,7 +71,8 @@ def main():
             assert len(angles)>10 and max(angles)-min(angles)>.05,'motor did not move'
             assert data['sim_time']-sim_start>=2.,'insufficient simulated walking time'
             assert min(heights)>.08,f'robot fell or crouched: min z={min(heights):.3f} m'
-            assert after.x-before>.05,f'forward gait did not advance: dx={after.x-before:.3f} m'
+            advance=(after.x-before[0])*np.cos(yaw)+(after.y-before[1])*np.sin(yaw)
+            assert advance>.05,f'forward gait did not advance: {advance:.3f} m'
             output=subprocess.check_output(['gz','topic','-e','-n','1','--json-output','-t','/world/snoop_arena/pose/info'],
                                            env=os.environ.copy(),timeout=8,text=True)
             import json
@@ -76,7 +80,7 @@ def main():
             vec=lambda key:np.array([poses[key].get(axis,0.) for axis in ('x','y','z')])
             gaps=[np.linalg.norm(vec(f'leg{i}_closure_dummy')-vec(f'leg{i}_closure_tip')) for i in range(4)]
             assert max(gaps)<.005,f'closure gap too large: {gaps}'
-            print(f'PASS: ArUco 0, 12 motors, motor 1 range={max(angles)-min(angles):.3f} rad, max loop gap={max(gaps)*1000:.2f} mm, x={after.x-before:+.3f} m, z={after.z:.3f} m')
+            print(f'PASS: ArUco detected, 12 motors, motor 1 range={max(angles)-min(angles):.3f} rad, max loop gap={max(gaps)*1000:.2f} mm, advance={advance:+.3f} m, z={after.z:.3f} m')
         except BaseException:
             log.seek(0); print(log.read()[-8000:]); raise
         finally:

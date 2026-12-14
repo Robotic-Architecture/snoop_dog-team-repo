@@ -13,6 +13,8 @@ import numpy as np
 from simulation.build_model import ROOT
 
 WORLD=ROOT/'ros2_ws/src/snoop_bringup/worlds/arena.sdf'
+SPAWN_XY=(-.78, -.49)
+SPAWN_YAW=0.0
 
 
 def child(parent, tag, value=None, **attributes):
@@ -74,8 +76,14 @@ def build():
     # White surround plus the real 4x4 dictionary's 6x6 black-cell pattern.
     dictionary=cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
     # center, horizontal basis pointing right in the observer's image.
-    marker_walls=[((1.029,0,.15),(0,-1,0)),((-1.029,0,.15),(0,1,0)),
-                  ((0,.744,.15),(1,0,0)),((0,-.744,.15),(-1,0,0))]
+    # Two markers per short wall, four per long wall. IDs are unique around
+    # the arena and positions are evenly spaced within the wall length.
+    marker_walls = [
+        *((((1.029, y, .15), (0, -1, 0))) for y in (.25, -.25)),
+        *((((-1.029, y, .15), (0, 1, 0))) for y in (-.25, .25)),
+        *((((x, .744, .15), (1, 0, 0))) for x in (-.6, -.2, .2, .6)),
+        *((((x, -.744, .15), (-1, 0, 0))) for x in (.6, .2, -.2, -.6)),
+    ]
     for index,(center,right) in enumerate(marker_walls):
         center=np.asarray(center);right=np.asarray(right);normal=np.array([right[1],-right[0],0.])
         # All cells are boxes rather than external textures, so Gazebo camera
@@ -91,7 +99,7 @@ def build():
                 size=(.001,cell,cell) if normal[0] else (cell,.001,cell)
                 box(link,f'aruco_{index}_{row}_{col}',location,(0,0,0),size,'0 0 0 1')
 
-    robot=child(world,'model',name='snoop');child(robot,'pose','0 0 .104 0 0 0')
+    robot=child(world,'model',name='snoop');child(robot,'pose',pose((*SPAWN_XY,.104,0,0,SPAWN_YAW)))
     base=child(robot,'link',name='base_link')
     inertial=child(base,'inertial');child(inertial,'mass','.554')
     inertia=child(inertial,'inertia')

@@ -13,7 +13,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from simulation.build_model import ROOT, SERVO_STALL_TORQUE_NM, SERVO_POSITION_KP, SERVO_POSITION_KD
-from simulation.build_gazebo_arena import WORLD, child, pose
+from simulation.build_gazebo_arena import WORLD, SPAWN_XY, SPAWN_YAW, child, pose
 
 OUT=ROOT/'ros2_ws/src/snoop_bringup/worlds/arena_quadruped.sdf'
 
@@ -54,7 +54,7 @@ def build():
     source=mujoco.MjModel.from_xml_path(str(ROOT/'assets/robots/snoop/snoop.xml'))
     data=mujoco.MjData(source);mujoco.mj_forward(source,data)
     base_id=source.body('base').id;base_origin=data.xpos[base_id].copy()
-    robot=child(world,'model',name='snoop');child(robot,'pose',pose((*base_origin,0,0,0)))
+    robot=child(world,'model',name='snoop');child(robot,'pose',pose((*SPAWN_XY,base_origin[2],0,0,SPAWN_YAW)))
     for bid in range(1,source.nbody):
         name=mujoco.mj_id2name(source,mujoco.mjtObj.mjOBJ_BODY,bid)
         link=child(robot,'link',name=name)

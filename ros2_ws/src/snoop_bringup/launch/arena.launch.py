@@ -15,6 +15,11 @@ def start(context):
     gzshare=Path(get_package_share_directory('ros_gz_sim'))
     description=(Path(get_package_share_directory('snoop_description'))/'urdf/snoop.urdf').read_text()
     headless=LaunchConfiguration('headless').perform(context).lower() in ('true','1','yes')
+    namespace=LaunchConfiguration('namespace').perform(context).strip('/')
+    if not namespace:
+        raise ValueError('namespace must not be empty')
+    prefix='/'+namespace
+    canonical=namespace!='snoop'
     gz_args=('-s -r --headless-rendering ' if headless else '-r ')+str(share/'worlds/arena_quadruped.sdf')
     gazebo=IncludeLaunchDescription(PythonLaunchDescriptionSource(str(gzshare/'launch/gz_sim.launch.py')),
                                     launch_arguments={'gz_args':gz_args}.items())
@@ -26,11 +31,17 @@ def start(context):
         '/world/snoop_arena/model/snoop/joint_state@sensor_msgs/msg/JointState[gz.msgs.Model',
         '/snoop/motor_targets@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
         '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],remappings=[('/model/snoop/tf','/tf'),
-        ('/world/snoop_arena/model/snoop/joint_state','/snoop/gazebo_joint_states')])
-    publisher=Node(package='robot_state_publisher',executable='robot_state_publisher',namespace='snoop',
+        ('/world/snoop_arena/model/snoop/joint_state',prefix+'/gazebo_joint_states'),
+        ('/snoop/motor_targets',prefix+'/motor_targets'),
+        ('/snoop/camera/image',prefix+('/camera/front/image_raw' if canonical else '/camera/image')),
+        ('/snoop/camera/camera_info',prefix+('/camera/front/camera_info' if canonical else '/camera/camera_info'))])
+    publisher=Node(package='robot_state_publisher',executable='robot_state_publisher',namespace=namespace,
                    parameters=[{'robot_description':description,'frame_prefix':'snoop/','use_sim_time':True}])
-    joints=Node(package='snoop_bringup',executable='quadruped_controller',namespace='snoop',
-                parameters=[{'use_sim_time':True}],additional_env=project_environment())
+    remappings=[('/snoop/cmd_vel',prefix+'/cmd_vel'),('/snoop/motor_targets',prefix+'/motor_targets'),
+                ('/snoop/joint_states',prefix+'/joint_states'),('/snoop/gazebo_joint_states',prefix+'/gazebo_joint_states')]
+    remappings += [('/snoop/motor_%d/cmd_pos'%i,prefix+'/motor_%d/cmd_pos'%i) for i in range(12)]
+    joints=Node(package='snoop_bringup',executable='quadruped_controller',namespace=namespace,
+                remappings=remappings,parameters=[{'use_sim_time':True}],additional_env=project_environment())
     rviz=Node(package='rviz2',executable='rviz2',arguments=['-d',str(share/'config/arena.rviz')],
               parameters=[{'use_sim_time':True}],condition=IfCondition(LaunchConfiguration('rviz')))
     return [gazebo,bridge,publisher,joints,rviz]
@@ -38,4 +49,5 @@ def start(context):
 
 def generate_launch_description():
     return LaunchDescription([DeclareLaunchArgument('headless',default_value='false'),
-                              DeclareLaunchArgument('rviz',default_value='false'),OpaqueFunction(function=start)])
+                              DeclareLaunchArgument('rviz',default_value='false'),
+                              DeclareLaunchArgument('namespace',default_value='snoop'),OpaqueFunction(function=start)])
