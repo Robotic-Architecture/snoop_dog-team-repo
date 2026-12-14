@@ -3,11 +3,13 @@ import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
 from std_msgs.msg import Bool
+from snoopdog_control.banner import print_banner
 
 
 class CommandMux(Node):
     def __init__(self):
         super().__init__('command_mux')
+        print_banner()
         self.declare_parameter('enable_open_loop', False)
         self.declare_parameter('enable_navigation', False)
         self.enabled = self.get_parameter('enable_open_loop').value

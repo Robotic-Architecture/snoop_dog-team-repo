@@ -1,4 +1,4 @@
-"""Start one backend and interface-only higher-level nodes; no real actuation."""
+"""Launch simulation tools or the explicitly enabled hardware bridge."""
 from pathlib import Path
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -33,9 +33,16 @@ def start(context):
         components.pop('snoopdog_perception')
         components.pop('snoopdog_localization')
     if simulated:
-        components['snoopdog_simulation']=['gazebo_backend']
+        # Arena bringup owns the camera, joint controller, map and tag localization.
+        components={'snoopdog_control':['command_mux']}
+        if mission_enabled:
+            components['snoopdog_navigation']=['open_loop_controller']
+        if LaunchConfiguration('teleop').perform(context).lower() in ('true','1','yes') and not mission_enabled:
+            components['snoopdog_teleop']=['teleop_node']
     else:
-        components['snoopdog_hardware'] += ['wavego_driver','camera_front','peripheral_driver']
+        components={'snoopdog_control':['command_mux'],
+                    'snoopdog_hardware':['wavego_driver','camera_front']}
+        if mission_enabled: components['snoopdog_navigation']=['open_loop_controller']
     nodes=[]
     for package,names in components.items():
         for name in names:
@@ -49,10 +56,13 @@ def start(context):
                         raise ValueError('mission:=replay requires sequence_file')
             elif name=='command_mux':
                 params['enable_open_loop']=mission_enabled
+            elif name=='camera_front':
+                params['enabled']=LaunchConfiguration('camera_enabled').perform(context).lower() in ('true','1','yes')
             elif name=='wavego_driver':
                 params['enabled']=LaunchConfiguration('hardware_enabled').perform(context).lower() in ('true','1','yes')
                 params['serial_port']=LaunchConfiguration('serial_port').perform(context)
-            nodes.append(Node(package=package,executable=name,namespace='snoopdog',output='screen',parameters=[params]))
+            console={'emulate_tty':True, 'output_format':'{line}'} if name=='command_mux' else {}
+            nodes.append(Node(package=package,executable=name,namespace='snoopdog',output='screen',parameters=[params],**console))
     if simulated and mission=='open_loop':
         nodes.append(Node(package='snoopdog_navigation',executable='square_observer',namespace='snoopdog',output='screen',
                           parameters=[{'use_sim_time':True, 'side_length':float(LaunchConfiguration('side_length').perform(context)), 'side_width':float(LaunchConfiguration('side_width').perform(context)),
@@ -67,7 +77,7 @@ def start(context):
         urdf=(Path(get_package_share_directory('snoop_description'))/'urdf/snoop.urdf').read_text()
         nodes.append(Node(package='robot_state_publisher',executable='robot_state_publisher',namespace='snoopdog',
                           parameters=[{'robot_description':urdf,'frame_prefix':'snoop/','use_sim_time':False}],output='screen'))
-    rviz=Path(get_package_share_directory('snoopdog_bringup'))/'config/snoopdog.rviz'
+    rviz=Path(get_package_share_directory('snoopdog_bringup'))/('config/snoopdog.rviz' if simulated else 'config/real.rviz')
     if enable_rviz:
         nodes.append(Node(package='rviz2',executable='rviz2',arguments=['-d',str(rviz)],
                           parameters=[{'use_sim_time':simulated}]))
@@ -80,6 +90,7 @@ def generate_launch_description():
         DeclareLaunchArgument('mission',default_value='none',choices=['none','open_loop','replay']),
         DeclareLaunchArgument('sequence_file',default_value=''),
         DeclareLaunchArgument('hardware_enabled',default_value='false'),
+        DeclareLaunchArgument('camera_enabled',default_value='false'),
         DeclareLaunchArgument('serial_port',default_value='/dev/ttyAMA0'),
         DeclareLaunchArgument('side_length',default_value='1.56'),
         DeclareLaunchArgument('side_width',default_value='0.98'),
@@ -94,4 +105,5 @@ def generate_launch_description():
         DeclareLaunchArgument('report_path',default_value=''),
         DeclareLaunchArgument('rviz',default_value='true'),
         DeclareLaunchArgument('gazebo_gui',default_value='true'),
+        DeclareLaunchArgument('teleop',default_value='true'),
         OpaqueFunction(function=start)])
