@@ -1,5 +1,4 @@
 # Source this file in a bash terminal on the Ubuntu PC.
-source /home/adembch/venvs/robotics/bin/activate
 source /opt/ros/jazzy/setup.bash
 unset ROS_LOCALHOST_ONLY ROS_LOCAL_HOST_ONLY
 export ROS_DOMAIN_ID=42
