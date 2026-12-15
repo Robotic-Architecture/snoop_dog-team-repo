@@ -34,6 +34,22 @@
           <property type="double" key="height">5</property>
         </gz-gui>
       </plugin>
+      <plugin filename="EntityTree" name="Entities">
+        <gz-gui>
+          <property type="string" key="state">floating</property>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="double" key="width">5</property>
+          <property type="double" key="height">5</property>
+        </gz-gui>
+      </plugin>
+      <plugin filename="TransformControl" name="Move robot">
+        <gz-gui>
+          <property type="string" key="state">floating</property>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="double" key="width">5</property>
+          <property type="double" key="height">5</property>
+        </gz-gui>
+      </plugin>
       <plugin filename="WorldControl" name="World control">
         <gz-gui>
           <property type="string" key="state">floating</property>
