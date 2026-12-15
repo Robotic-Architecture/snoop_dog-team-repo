@@ -46,13 +46,21 @@ def build():
     child(view,'ambient_light','.5 .5 .5');child(view,'background_color','.8 .85 .9')
     child(view,'camera_pose','0 -.85 1.3 0 .955 1.57079632679')
     camera_clip=child(view,'camera_clip');child(camera_clip,'near','.01');child(camera_clip,'far','100')
-    for filename,name in [('GzSceneManager','Scene Manager'),('InteractiveViewControl','View control'),
-                          ('EntityTree','Entities'),('TransformControl','Move robot')]:
+    for filename,name in [('GzSceneManager','Scene Manager'),('InteractiveViewControl','View control')]:
         tool=child(gui,'plugin',filename=filename,name=name);settings=child(tool,'gz-gui')
         child(settings,'property','floating',type='string',key='state')
         child(settings,'property','false',type='bool',key='showTitleBar')
         child(settings,'property','5',type='double',key='width')
         child(settings,'property','5',type='double',key='height')
+    # EntityTree must remain visible: a 5x5 floating panel cannot be used to
+    # select the robot. TransformControl provides the translate/rotate gizmo.
+    for filename,name,width,height in [('EntityTree','Entités',280,460),
+                                       ('TransformControl','Déplacer le robot',280,180)]:
+        tool=child(gui,'plugin',filename=filename,name=name);settings=child(tool,'gz-gui')
+        child(settings,'property','docked',type='string',key='state')
+        child(settings,'property',name,type='string',key='title')
+        child(settings,'property',str(width),type='double',key='width')
+        child(settings,'property',str(height),type='double',key='height')
     control=child(gui,'plugin',filename='WorldControl',name='World control')
     settings=child(control,'gz-gui');child(settings,'property','floating',type='string',key='state')
     image_panel=child(gui,'plugin',filename='ImageDisplay',name='Caméra frontale')

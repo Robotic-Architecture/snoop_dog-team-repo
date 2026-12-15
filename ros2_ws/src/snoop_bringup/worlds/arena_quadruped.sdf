@@ -34,20 +34,20 @@
           <property type="double" key="height">5</property>
         </gz-gui>
       </plugin>
-      <plugin filename="EntityTree" name="Entities">
+      <plugin filename="EntityTree" name="Entités">
         <gz-gui>
-          <property type="string" key="state">floating</property>
-          <property type="bool" key="showTitleBar">false</property>
-          <property type="double" key="width">5</property>
-          <property type="double" key="height">5</property>
+          <property type="string" key="state">docked</property>
+          <property type="string" key="title">Entités</property>
+          <property type="double" key="width">280</property>
+          <property type="double" key="height">460</property>
         </gz-gui>
       </plugin>
-      <plugin filename="TransformControl" name="Move robot">
+      <plugin filename="TransformControl" name="Déplacer le robot">
         <gz-gui>
-          <property type="string" key="state">floating</property>
-          <property type="bool" key="showTitleBar">false</property>
-          <property type="double" key="width">5</property>
-          <property type="double" key="height">5</property>
+          <property type="string" key="state">docked</property>
+          <property type="string" key="title">Déplacer le robot</property>
+          <property type="double" key="width">280</property>
+          <property type="double" key="height">180</property>
         </gz-gui>
       </plugin>
       <plugin filename="WorldControl" name="World control">
