@@ -33,7 +33,7 @@ def start(context):
         '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],remappings=[
         ('/world/snoop_arena/model/snoop/joint_state',prefix+'/gazebo_joint_states'),
         ('/snoop/motor_targets',prefix+'/motor_targets'),
-        ('/snoop/camera/image',prefix+('/camera/front/image_raw' if canonical else '/camera/image')),
+        ('/snoop/camera/image',prefix+'/camera/front/sim_raw'),
         ('/snoop/camera/camera_info',prefix+('/camera/front/camera_info' if canonical else '/camera/camera_info'))])
     publisher=Node(package='robot_state_publisher',executable='robot_state_publisher',namespace=namespace,
                    parameters=[{'robot_description':description,'frame_prefix':'snoop/','use_sim_time':True}])
@@ -46,12 +46,13 @@ def start(context):
               parameters=[{'use_sim_time':True}],condition=IfCondition(LaunchConfiguration('rviz')))
     arena=Node(package='snoop_bringup',executable='arena_markers',output='screen',parameters=[{'use_sim_time':True}])
     localization=Node(package='snoop_bringup',executable='tag_localization',namespace=namespace,
-        remappings=[('camera/front/image_raw',prefix+('/camera/front/image_raw' if canonical else '/camera/image')),
+        remappings=[('camera/front/image_raw',prefix+'/camera/front/image_raw'),
                     ('camera/front/camera_info',prefix+('/camera/front/camera_info' if canonical else '/camera/camera_info'))],
         parameters=[{'use_sim_time':True, 'tag_size_m':.08}])
+    gate=Node(package='snoop_bringup',executable='camera_gate',namespace=namespace,output='screen',parameters=[{'use_sim_time':True}])
     root=project_environment()['PYTHONPATH'].split(os.pathsep)[0]
     resource_path=os.pathsep.join(filter(None, (root, os.environ.get('GZ_SIM_RESOURCE_PATH', ''))))
-    return [SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', resource_path),gazebo,bridge,publisher,joints,arena,localization,rviz]
+    return [SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', resource_path),gazebo,bridge,publisher,joints,arena,gate,localization,rviz]
 
 
 def generate_launch_description():

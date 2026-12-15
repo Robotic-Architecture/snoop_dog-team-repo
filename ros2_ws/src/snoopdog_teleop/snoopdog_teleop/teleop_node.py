@@ -3,6 +3,7 @@ import tkinter as tk
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
+from std_msgs.msg import Bool
 
 
 class Teleop:
@@ -11,11 +12,13 @@ class Teleop:
         self.node.declare_parameter('linear_speed', .1)
         self.node.declare_parameter('angular_speed', .8)
         self.publisher = self.node.create_publisher(Twist, 'cmd_vel/manual', 10)
+        self.camera_publisher = self.node.create_publisher(Bool, 'camera/front/enabled', 10)
+        self.camera_enabled = True
         self.root = tk.Tk(); self.root.title('SnoopDog — commande du simulateur')
         self.root.geometry('570x230')
         tk.Label(self.root, text='Clique ici puis maintiens les flèches ou ZQSD', font=('Sans', 15)).pack(pady=14)
         tk.Label(self.root, text='↑ / Z : avancer     ↓ / S : reculer\n← / Q : tourner à gauche     → / D : tourner à droite').pack()
-        tk.Label(self.root, text='Relâche ou change de fenêtre pour arrêter · Espace : arrêt').pack(pady=8)
+        tk.Label(self.root, text='P : couper/rétablir la caméra simulée · Espace : arrêt').pack(pady=8)
         self.status = tk.StringVar(value='Au repos')
         tk.Label(self.root, textvariable=self.status).pack()
         tk.Button(self.root, text='Arrêter', command=self.stop).pack()
@@ -27,6 +30,12 @@ class Teleop:
 
     def press(self, event):
         key = event.keysym.lower()
+        if key == 'p':
+            if key not in self.keys:
+                self.camera_enabled = not self.camera_enabled
+                self.camera_publisher.publish(Bool(data=self.camera_enabled))
+            self.keys.add(key)
+            return
         if key in ('space', 'escape'):
             self.stop(); return
         job = self.releases.pop(key, None)

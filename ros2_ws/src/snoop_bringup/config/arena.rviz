@@ -46,7 +46,7 @@ Visualization Manager:
       Name: Caméra frontale
       Enabled: true
       Topic:
-        Value: /snoop/camera/image
+        Value: /snoop/camera/front/image_raw
         Reliability Policy: Best Effort
   Views:
     Current:

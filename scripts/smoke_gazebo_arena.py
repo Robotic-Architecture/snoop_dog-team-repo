@@ -11,6 +11,7 @@ import cv2
 import numpy as np
 import rclpy
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image, JointState
 from nav_msgs.msg import Odometry
 from geometry_msgs.msg import Twist, PoseWithCovarianceStamped
@@ -40,7 +41,7 @@ def visible_ids(image):
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--bringup',action='store_true'); args=parser.parse_args()
     prefix='/snoopdog' if args.bringup else '/snoop'
-    image_topic=prefix+('/camera/front/image_raw' if args.bringup else '/camera/image')
+    image_topic=prefix+'/camera/front/image_raw'
     command_topic=prefix+('/cmd_vel/manual' if args.bringup else '/cmd_vel')
     launch_args=['snoopdog_bringup','snoopdog.launch.py','backend:=gazebo','gazebo_gui:=false','rviz:=false','teleop:=false'] if args.bringup else ['snoop_bringup','arena.launch.py','headless:=true']
     os.environ['GZ_PARTITION']=f'snoop_arena_test_{os.getpid()}'
@@ -52,7 +53,7 @@ def main():
         rclpy.init();node=Node('arena_smoke_test');data={}
         from tf2_ros import Buffer, TransformListener
         buffer=Buffer(); listener=TransformListener(buffer,node)
-        node.create_subscription(Image,image_topic,lambda msg:data.update(image=msg),10)
+        node.create_subscription(Image,image_topic,lambda msg:data.update(image=msg),qos_profile_sensor_data)
         node.create_subscription(Odometry,'/model/snoop/odometry',lambda msg:data.update(odom=msg),10)
         node.create_subscription(JointState,prefix+'/joint_states',lambda msg:data.update(joints=msg),10)
         node.create_subscription(Clock,'/clock',lambda msg:data.update(sim_time=msg.clock.sec+msg.clock.nanosec*1e-9),10)
