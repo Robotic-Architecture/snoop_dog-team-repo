@@ -66,7 +66,7 @@ def build():
     image_panel=child(gui,'plugin',filename='ImageDisplay',name='Caméra frontale')
     child(image_panel,'topic','/snoop/camera/image')
     for filename,name in [('gz-sim-physics-system','Physics'),('gz-sim-user-commands-system','UserCommands'),
-                          ('gz-sim-scene-broadcaster-system','SceneBroadcaster')]:
+                          ('gz-sim-scene-broadcaster-system','SceneBroadcaster'),('gz-sim-imu-system','Imu')]:
         child(world,'plugin',filename=filename,name=f'gz::sim::systems::{name}')
     sensor_plugin=child(world,'plugin',filename='gz-sim-sensors-system',name='gz::sim::systems::Sensors')
     child(sensor_plugin,'render_engine','ogre2')

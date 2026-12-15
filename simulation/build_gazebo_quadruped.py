@@ -118,6 +118,7 @@ def build():
     odom=child(robot,'plugin',filename='gz-sim-odometry-publisher-system',name='gz::sim::systems::OdometryPublisher')
     child(odom,'odom_frame','snoop/odom');child(odom,'robot_base_frame','snoop/base_link');child(odom,'dimensions','3')
     base=robot.find("link[@name='base']")
+    imu=child(base,'sensor',name='imu',type='imu');child(imu,'always_on','true');child(imu,'update_rate','100');child(imu,'topic','/snoop/imu');child(imu,'imu')
     camera=child(base,'sensor',name='front_camera',type='camera');child(camera,'pose','.105 0 .015 0 0 0')
     child(camera,'topic','/snoop/camera/image');child(camera,'always_on','true');child(camera,'update_rate','20')
     cam=child(camera,'camera');child(cam,'horizontal_fov','1.3962634')

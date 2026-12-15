@@ -62,6 +62,7 @@
     <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
     <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
     <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu" />
     <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
       <render_engine>ogre2</render_engine>
     </plugin>
@@ -4339,6 +4340,12 @@
             <diffuse>.6 .64 .7 1</diffuse>
           </material>
         </visual>
+        <sensor name="imu" type="imu">
+          <always_on>true</always_on>
+          <update_rate>100</update_rate>
+          <topic>/snoop/imu</topic>
+          <imu />
+        </sensor>
         <sensor name="front_camera" type="camera">
           <pose>.105 0 .015 0 0 0</pose>
           <topic>/snoop/camera/image</topic>

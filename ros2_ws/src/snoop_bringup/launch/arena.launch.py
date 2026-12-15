@@ -28,11 +28,13 @@ def start(context):
         '/snoop/camera/image@sensor_msgs/msg/Image[gz.msgs.Image',
         '/snoop/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
         '/model/snoop/odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+        '/snoop/imu@sensor_msgs/msg/Imu[gz.msgs.IMU',
         '/world/snoop_arena/model/snoop/joint_state@sensor_msgs/msg/JointState[gz.msgs.Model',
         '/snoop/motor_targets@actuator_msgs/msg/Actuators]gz.msgs.Actuators',
         '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'],remappings=[
         ('/world/snoop_arena/model/snoop/joint_state',prefix+'/gazebo_joint_states'),
         ('/snoop/motor_targets',prefix+'/motor_targets'),
+        ('/snoop/imu',prefix+'/imu/data_raw'),
         ('/snoop/camera/image',prefix+'/camera/front/sim_raw'),
         ('/snoop/camera/camera_info',prefix+('/camera/front/camera_info' if canonical else '/camera/camera_info'))])
     publisher=Node(package='robot_state_publisher',executable='robot_state_publisher',namespace=namespace,
