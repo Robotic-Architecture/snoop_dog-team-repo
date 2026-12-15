@@ -51,7 +51,7 @@ L’arène mesure **2,00 m × 1,47 m**, conformément au schéma de référence.
 
 Pour déplacer directement le robot à la souris dans Gazebo : mets la simulation en pause avec **Espace**, sélectionne `snoop` dans la liste des entités, appuie sur **T**, puis tire les flèches du gizmo. Remets la simulation en marche avec **Espace**. Le robot doit rester à l’intérieur des murs. Pour le conduire en marchant, utilise la fenêtre de commande au clavier indiquée ci-dessus.
 
-Dans RViz, la carte statique suit le schéma : origine au coin inférieur gauche, X vers la droite et Y vers le haut. Les ArUco sont affichés à leurs positions prévues. En simulation, la caméra détecte les ArUco et publie la pose estimée sur `/snoopdog/localization/aruco_pose` ; la chaîne TF `map → snoop/odom → snoop/base_link` place le robot dans la carte. Cette estimation n’est pas encore déployée sur le robot réel.
+Dans RViz, la carte statique suit le schéma : origine au coin inférieur gauche, X vers la droite et Y vers le haut. Les ArUco sont affichés à leurs positions prévues. En simulation, la caméra détecte les ArUco et publie la pose estimée sur `/snoopdog/localization/aruco_pose` ; la chaîne TF `map → snoop/odom → snoop/base_link` place le robot dans la carte. Entre les détections, le gyroscope simulé propage l’orientation et la commande de marche fournit une estimation provisoire de la translation, sans mesure du glissement. L’IMU simulée est idéale : ses bruits et biais restent à identifier. Cette estimation n’est pas encore déployée sur le robot réel.
 
 Pour commander l’avance en simulation depuis un autre terminal configuré ROS 2 :
 

@@ -18,6 +18,7 @@ from geometry_msgs.msg import Twist, PoseWithCovarianceStamped
 from nav_msgs.msg import OccupancyGrid
 from rosgraph_msgs.msg import Clock
 from tf2_msgs.msg import TFMessage
+from std_msgs.msg import Bool
 
 
 def marker_width(image):
@@ -65,6 +66,7 @@ def main():
                 if transform.header.frame_id=='map' and transform.child_frame_id=='snoop/odom':data.update(map_tf=transform)
         node.create_subscription(TFMessage,'/tf',transforms,10)
         publisher=node.create_publisher(Twist,command_topic,10)
+        camera=node.create_publisher(Bool,prefix+'/camera/front/enabled',10)
         try:
             deadline=time.monotonic()+35
             while time.monotonic()<deadline and (not {'image','odom','joints','sim_time','localization','map'}<=data.keys() or marker_width(data['image']) is None):
@@ -96,8 +98,6 @@ def main():
             assert 'map_tf' in data,'missing map to odom transform'
             from rclpy.time import Time
             assert buffer.can_transform('map','snoop/base_link',Time()),'disconnected map and robot TF'
-            t=data['map_tf'].transform.translation
-            assert np.linalg.norm([t.x-1.,t.y-.735])<.06,'incorrect map origin'
             estimated_q=data['localization'].pose.pose.orientation
             truth_q=data['odom'].pose.pose.orientation
             yaw_of=lambda q:np.arctan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))
@@ -109,6 +109,37 @@ def main():
             assert min(heights)>.08,f'robot fell or crouched: min z={min(heights):.3f} m'
             advance=(after.x-before[0])*np.cos(yaw)+(after.y-before[1])*np.sin(yaw)
             assert advance>.05,f'forward gait did not advance: {advance:.3f} m'
+            # Teleportation is Gazebo ground truth, never an estimator input.
+            # With camera off and no command, the estimate must not follow it.
+            for _ in range(10):
+                camera.publish(Bool(data=False)); rclpy.spin_once(node,timeout_sec=.1)
+            deadline=time.monotonic()+8
+            while time.monotonic()<deadline and any(data['image'].data):rclpy.spin_once(node,timeout_sec=.1)
+            assert not any(data['image'].data), 'camera did not turn black'
+            for _ in range(10):rclpy.spin_once(node,timeout_sec=.1)
+            pose_before=buffer.lookup_transform('map','snoop/base_link',Time()).transform.translation
+            original_x,original_y=pose_before.x,pose_before.y
+            target_x=float(after.x+.15);target_y=float(after.y)
+            request=f'name: "snoop", position: {{x: {target_x}, y: {target_y}, z: 0.102}}, orientation: {{w: 1.0}}'
+            response=subprocess.check_output(['gz','service','-s','/world/snoop_arena/set_pose','--reqtype','gz.msgs.Pose','--reptype','gz.msgs.Boolean','--timeout','3000','--req',request],env=os.environ.copy(),timeout=6,text=True)
+            assert 'data: true' in response,response
+            deadline=time.monotonic()+8
+            while time.monotonic()<deadline and abs(data['odom'].pose.pose.position.x-target_x)>.04:rclpy.spin_once(node,timeout_sec=.1)
+            assert abs(data['odom'].pose.pose.position.x-target_x)<.04,'Gazebo teleport failed'
+            for _ in range(15):rclpy.spin_once(node,timeout_sec=.1)
+            pose_off=buffer.lookup_transform('map','snoop/base_link',Time()).transform.translation
+            drift=np.hypot(pose_off.x-original_x,pose_off.y-original_y)
+            assert drift<.05,f'camera-off estimate followed teleport: {drift:.3f} m'
+            stamp_before=data['localization'].header.stamp
+            for _ in range(10):
+                camera.publish(Bool(data=True));rclpy.spin_once(node,timeout_sec=.1)
+            deadline=time.monotonic()+12
+            while time.monotonic()<deadline and data['localization'].header.stamp==stamp_before:rclpy.spin_once(node,timeout_sec=.1)
+            assert data['localization'].header.stamp!=stamp_before,'no relocalization after camera resumed'
+            recovered=data['localization'].pose.pose.position
+            recovery_error=np.hypot(recovered.x-target_x-1.,recovered.y-target_y-.735)
+            assert recovery_error<.08,f'relocalization error {recovery_error:.3f} m'
+            print(f'Camera off teleport: estimator drift {drift*100:.1f} cm; ArUco recovery error {recovery_error*100:.1f} cm')
             output=subprocess.check_output(['gz','topic','-e','-n','1','--json-output','-t','/world/snoop_arena/pose/info'],
                                            env=os.environ.copy(),timeout=8,text=True)
             import json

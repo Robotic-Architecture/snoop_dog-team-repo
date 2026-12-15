@@ -9,8 +9,8 @@ from scipy.spatial.transform import Rotation
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, DurabilityPolicy, qos_profile_sensor_data
-from sensor_msgs.msg import Image, CameraInfo
-from geometry_msgs.msg import PoseWithCovarianceStamped, TransformStamped
+from sensor_msgs.msg import Image, CameraInfo, Imu
+from geometry_msgs.msg import PoseWithCovarianceStamped, TransformStamped, Twist
 from nav_msgs.msg import OccupancyGrid, Odometry
 from std_msgs.msg import String
 from tf2_ros import TransformBroadcaster
@@ -59,7 +59,9 @@ class TagLocalization(Node):
         self.tf = TransformBroadcaster(self)
         self.create_subscription(CameraInfo, 'camera/front/camera_info', self.camera_info, qos_profile_sensor_data)
         self.create_subscription(Image, 'camera/front/image_raw', self.image, qos_profile_sensor_data)
-        self.create_subscription(Odometry, '/model/snoop/odometry', self.odom, 10)
+        self.create_subscription(Imu, 'imu/data_raw', self.imu, qos_profile_sensor_data)
+        self.create_subscription(Twist, 'cmd_vel', self.command, 10)
+        self.speed=0.; self.yaw=0.; self.x=0.; self.y=0.; self.last_imu=None; self.last_cmd=None
         grid = OccupancyGrid(); grid.header.frame_id='map'; grid.info.resolution=.01
         grid.info.width=204; grid.info.height=151; grid.info.origin.position.x=-.02; grid.info.origin.position.y=-.02; grid.info.origin.orientation.w=1.
         cells=np.zeros((151,204),dtype=np.int8); cells[:2,:]=100; cells[-2:,:]=100; cells[:,:2]=100; cells[:,-2:]=100
@@ -75,9 +77,25 @@ class TagLocalization(Node):
         t.transform.rotation.x,t.transform.rotation.y,t.transform.rotation.z,t.transform.rotation.w=q.tolist()
         self.tf.sendTransform(t)
 
-    def odom(self,msg):
-        self.odometry.append(msg)
-        self.publish_tf('snoop/odom','snoop/base_link',as_matrix(msg.pose.pose),msg.header.stamp)
+    def command(self,msg):
+        # Provisional gait odometry: commanded motion, affected by slip and uncalibrated.
+        self.speed=float(msg.linear.x)
+        self.last_cmd=self.get_clock().now().nanoseconds
+
+    def imu(self,msg):
+        now=seconds(msg.header.stamp)
+        dt=0. if self.last_imu is None else max(0.,min(.05,now-self.last_imu))
+        self.last_imu=now
+        self.yaw+=float(msg.angular_velocity.z)*dt
+        if self.last_cmd is not None and self.get_clock().now().nanoseconds-self.last_cmd < 500_000_000:
+            self.x+=self.speed*np.cos(self.yaw)*dt
+            self.y+=self.speed*np.sin(self.yaw)*dt
+        odom=Odometry();odom.header=msg.header
+        odom.pose.pose.position.x=float(self.x);odom.pose.pose.position.y=float(self.y);odom.pose.pose.position.z=.1
+        q=Rotation.from_euler('z',self.yaw).as_quat()
+        odom.pose.pose.orientation.x,odom.pose.pose.orientation.y,odom.pose.pose.orientation.z,odom.pose.pose.orientation.w=q.tolist()
+        self.odometry.append(odom)
+        self.publish_tf('snoop/odom','snoop/base_link',as_matrix(odom.pose.pose),msg.header.stamp)
         if self.map_from_odom is not None:
             self.publish_tf('map','snoop/odom',self.map_from_odom,msg.header.stamp)
 
